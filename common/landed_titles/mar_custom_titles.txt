@@ -178,18 +178,19 @@ e_yugoslavia = {
 
 e_islam = {
 	color = { 169 207 89 }
-	short_name = yes
+	#short_name = yes
 	title = CALIPH
 	title_female = CALIPHA
 	foa = CALIPH_FOA
+	title_prefix = "caliphate_prefix"
 	capital = 719
 	
 	allow = {
 		always = no
 	}
 	
-	#bedouin_arabic = "Khilafat al Islam"
-	#persian = "Khilafat al Islam"
+	#bedouin_arabic = "Islam"
+	#persian = "Islam"
 	
 	religion = sunni
 }
@@ -377,12 +378,12 @@ k_prussia = {
 		always = no
 	}
 	
-	bavarian = "Preusen"
-	swabian = "Preusen"
-	german = "Preusen"
-	franconian = "Preusen"
-	low_saxon = "Preusen"
-	thuringian = "Preusen"
+	bavarian = "Preussen"
+	swabian = "Preussen"
+	german = "Preussen"
+	franconian = "Preussen"
+	low_saxon = "Preussen"
+	thuringian = "Preussen"
 	frisian = "Prusen"
 	dutch = "Pruisen"
 	polish = "Prusy"
@@ -596,6 +597,20 @@ d_dirtmarchen = {
 	religion = catholic
 }
 
+d_lance_edessa = {
+	color = { 252 186 3 }
+	capital = 774
+    title = GRANDMASTER
+    foa = GRANDMASTER_FOA
+    landless = yes
+    holy_order = yes
+	culture = assyrian
+	religion = syriac
+	primary = yes
+    monthly_income = 2
+    mercenary_type = lance_edessa_composition
+}
+
 k_rhine = {
 	color = { 71 64 201 }
 
@@ -790,6 +805,7 @@ d_ghilman = {
 	
 	# Parent Religion 
 	religion = sunni
+	culture = levantine_arabic
 	
 	holy_order = yes
 
@@ -830,6 +846,7 @@ d_nasr = {
 	
 	# Parent Religion 
 	religion = sunni
+	culture = bedouin_arabic
 	
 	holy_order = yes
 
@@ -873,6 +890,7 @@ d_ali = {
 	
 	# Parent Religion 
 	religion = shiite
+	culture = persian
 	
 	holy_order = yes
 
@@ -913,6 +931,89 @@ d_husseyin = {
 	
 	# Parent Religion 
 	religion = shiite
+	culture = persian
+	
+	holy_order = yes
+
+	title = "CAPTAIN"
+	foa = "CAPTAIN_FOA"
+
+	# Always exists
+	landless = yes
+	
+	# Cannot be held as a secondary title
+	primary = yes
+	
+	# Extra income due to banking, etc
+	monthly_income = 10 # (Must be an integer between 1 and 512)
+	
+	mercenary_type = ghilman_composition
+}
+
+d_awliya = {
+	color={ 60 165 80 }
+	color2={ 255 255 255 }
+	
+	graphical_culture = bektashigfx
+
+	capital = 697 # Mosul
+	
+	# Hire Trigger
+	allow = {
+		conditional_tooltip = {
+			trigger = {
+				NOT = {
+					is_alternate_start = yes
+				}
+			}
+			religion_group = muslim
+		}
+	}
+	
+	# Parent Religion 
+	religion = ismaili
+	culture = egyptian_arabic
+	
+	holy_order = yes
+
+	title = "CAPTAIN"
+	foa = "CAPTAIN_FOA"
+
+	# Always exists
+	landless = yes
+	
+	# Cannot be held as a secondary title
+	primary = yes
+	
+	# Extra income due to banking, etc
+	monthly_income = 10 # (Must be an integer between 1 and 512)
+	
+	mercenary_type = ghilman_composition
+}
+
+d_fedayeen = {
+	color={ 60 165 80 }
+	color2={ 255 255 255 }
+	
+	graphical_culture = bektashigfx
+
+	capital = 697 # Mosul
+	
+	# Hire Trigger
+	allow = {
+		conditional_tooltip = {
+			trigger = {
+				NOT = {
+					is_alternate_start = yes
+				}
+			}
+			religion_group = muslim
+		}
+	}
+	
+	# Parent Religion 
+	religion = ismaili
+	culture = egyptian_arabic
 	
 	holy_order = yes
 

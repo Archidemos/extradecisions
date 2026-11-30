@@ -276,35 +276,42 @@ character_event = {
 	}
 }
 
-character_event = {
-	id = SELJEX.10
-	title = "Sultanate of Rum"
-	desc = "My Liege, we have finally consolidated our control in Asia Minor. We should discuss our plans for the fate of these lands."
-    is_triggered_only = yes
-	
-	picture = GFX_evt_mongols
-	border = GFX_event_normal_frame_war
-	
-	trigger = {
-		NOT = { has_global_flag = rum_spawned }
-		ROOT = {
-			ai = yes
-			has_landed_title = e_seljuk_turks
-			#has_character_flag = seljuk_himself
-			completely_controls_region = world_asia_minor
-		}
-	}
-	
-	immediate = { set_global_flag = rum_spawned }
-	
-	option = {
-		name = "Im listening.."
-		ROOT = { set_character_flag = seljuk_conqeured_asia }
-		ROOT = { character_event = { id = SELJEX.11 days = 2 } }
-		set_global_flag = world_asia_minor_conquered_sel
-		log = "SELJEX.10 Fired"
-	}
-}
+#character_event = {
+#	id = SELJEX.10
+#	title = "Sultanate of Rum"
+#	desc = "My Liege, we have finally consolidated our control in Asia Minor. We should discuss our plans for the fate of these lands."
+#    is_triggered_only = yes
+#	
+#	picture = GFX_evt_mongols
+#	border = GFX_event_normal_frame_war
+#	
+#	trigger = {
+#		NOT = { has_global_flag = rum_spawned }
+#		ROOT = {
+#			ai = yes
+#			has_landed_title = e_seljuk_turks
+#			#has_character_flag = seljuk_himself
+#			#completely_controls_region = world_asia_minor
+#			completely_controls = k_anatolia
+#		}
+#	}
+#
+#	#trigger = {
+#	#	has_landed_title = e_seljuk_turks
+#	#	FROM = { title = c_ikonion }
+#	#	NOT = { has_global_flag = rum_spawned }
+#	#}
+#	
+#	immediate = { set_global_flag = rum_spawned }
+#	
+#	option = {
+#		name = "Im listening.."
+#		ROOT = { set_character_flag = seljuk_conqeured_asia }
+#		ROOT = { character_event = { id = SELJEX.11 days = 2 } }
+#		set_global_flag = world_asia_minor_conquered_sel
+#		log = "SELJEX.10 Fired"
+#	}
+#}
 
 character_event = { #Mongols being guided to conquer Mesopotamia
 	id = SELJEX.11
@@ -316,12 +323,6 @@ character_event = { #Mongols being guided to conquer Mesopotamia
 	border = GFX_event_normal_frame_war
 
 	only_independent = yes
-
-	#trigger = {
-	#	has_landed_title = e_seljuk_turks
-	#	FROM = { title = c_nikaea }
-	#	NOT = { has_global_flag = rum_spawned }
-	#}
 	
 	option = {
 		name = "We will release a Seljuk Sultanate loyal to us!"
@@ -355,24 +356,7 @@ character_event = { #Mongols being guided to conquer Mesopotamia
 				new_character = {
 					set_character_flag = rum_himself
 					set_character_flag = is_special_character
-					create_bloodline = {
-						type = seljuk
-					}
-					gain_settlements_under_title = {
-						title = k_nikaea
-						enemy = ROOT
-						type = invasion
-					}
-					gain_settlements_under_title = {
-						title = k_anatolia
-						enemy = ROOT
-						type = invasion
-					}
-					gain_settlements_under_title = {
-						title = k_trebizond
-						enemy = ROOT
-						type = invasion
-					}
+					save_event_target_as = tribute_target_sel
 					create_bloodline = {
 						type = seljuk
 					}
@@ -380,6 +364,49 @@ character_event = { #Mongols being guided to conquer Mesopotamia
 						set_title_landless = { title = THIS status = yes }
 						grant_title = PREV
 						add_law = succ_turkish_succession
+					}
+					#gain_settlements_under_title = {
+					#	title = k_anatolia
+					#	enemy = ROOT
+					#	type = invasion
+					#}
+					#if = {
+					#	limit = {
+					#		ROOT = { completely_controls = k_nikaea }
+					#	}
+					#	gain_settlements_under_title = {
+					#		title = k_nikaea
+					#		enemy = ROOT
+					#		type = invasion
+					#	}
+					#}
+					#if = {
+					#	limit = {
+					#		ROOT = { completely_controls = k_cilician }
+					#	}
+					#	gain_settlements_under_title = {
+					#		title = k_cilician
+					#		enemy = ROOT
+					#		type = invasion
+					#	}
+					#}
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_anatolia
+									de_jure_liege_or_above = k_nikaea
+									de_jure_liege_or_above = k_cilician
+									de_jure_liege_or_above = k_trebizond
+									region = world_anatolia
+								}
+								OR = {
+									owner = { is_liege_or_above = e_seljuk_turks }
+									owner = { has_landed_title = e_seljuk_turks }
+								}
+							}
+							grant_title = PREV
+						}
 					}
 					set_government_type = muslim_government
 					wealth = 5000
@@ -389,7 +416,7 @@ character_event = { #Mongols being guided to conquer Mesopotamia
 					add_claim = c_byzantion
 					set_character_flag = rum_invader
 					while = {
-						count = 3
+						count = 5
 						spawn_unit = {
 							province = 759 # Fes
 							#attrition = 1.0
@@ -404,6 +431,12 @@ character_event = { #Mongols being guided to conquer Mesopotamia
 					}
 					character_event = { id = RUME.101 } # Spawn Temujins generals
 					character_event = { id = RUME.102 } # Spawn courtiers
+				}
+				ROOT = {
+					make_tributary = {
+						who = event_target:tribute_target_sel
+						tributary_type = default
+					}
 				}
 			}
 		}

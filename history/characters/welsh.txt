@@ -5223,8 +5223,8 @@
 	360.1.1={
 		add_spouse=159430
 	}
-	380.1.1={
-		death="380.1.1"
+	410.1.1={
+		death="410.1.1"
 	}
 }
 159810 = {
@@ -5641,10 +5641,10 @@
 	father=159945
 	350.1.1={
 		birth="350.1.1"
-		#create_bloodline = {
-		#	type = vortigern
-		#	has_dlc = "Holy Fury"
-		#}
+		create_bloodline = {
+			type = vortigern
+			has_dlc = "Holy Fury"
+		}
 	}
 	375.1.1={
 		add_spouse=159810
@@ -8252,6 +8252,79 @@
 		birth=yes
 	}
 	942.1.1={
+		death=yes
+	}
+}
+
+252137 = {
+	name="Cynfelyn" #Cunobeline/Cunobelinos
+	dynasty=105920
+	religion="pagan"
+	culture="welsh"
+	3.1.1={
+		birth=yes
+	}
+	41.1.1={
+		death=yes
+	}
+}
+252138 = {
+	name="Arvirargus" #Adminius
+	dynasty=105920
+	religion="pagan"
+	culture="welsh"
+	father=252137
+	19.1.1={
+		birth=yes
+	}
+	62.1.1={
+		death=yes
+	}
+}
+252139 = {
+	name="Sallustius Lucullus" #Sallustius Lucullus
+	dynasty=105920
+	religion="hellenic_pagan"
+	culture="roman"
+	father=252138
+	40.1.1={
+		birth=yes
+	}
+	97.1.1={
+		death=yes
+	}
+}
+252140 = {
+	name="Gwydr" #Togodumnus/Guiderius
+	dynasty=105920
+	religion="pagan"
+	culture="welsh"
+	father=252137
+	20.1.1={
+		birth=yes
+	}
+	43.1.1={
+		death=yes
+	}
+}
+252141 = {
+	name="Caradog" #Caratacus
+	dynasty=105920
+	religion="pagan"
+	culture="welsh"
+	father=252137
+	trait=brave
+	trait=strong
+	trait=inspiring_leader
+	trait=aggressive_leader
+	21.1.1={
+		birth=yes
+		create_bloodline = {
+			type = caratacus
+			has_dlc = "Holy Fury"
+		}
+	}
+	50.1.1={
 		death=yes
 	}
 }

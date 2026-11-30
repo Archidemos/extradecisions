@@ -3577,14 +3577,14 @@ leauge_raid_cb = {
 	can_use_gui = {
 		check_if_crusader_trigger = yes
 		ROOT = { NOT = { has_character_modifier = war_cooldown } }
-	}
-
-	can_use = {
 		ROOT = {
-			society_member_of = merchant_leauge
 			society_currency = 600
 			society_rank >= 3
 		}
+	}
+
+	can_use = {
+		ROOT = { society_member_of = merchant_leauge }
 	}
 
 	is_valid = {

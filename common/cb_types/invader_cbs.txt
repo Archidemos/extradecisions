@@ -1161,326 +1161,326 @@ timurids_special_cb = {
 	}
 }
 
-qara_special_cb = { #CB for Qara Qoyunlu to invade when Timurids reach a certain area
-	name = CB_NAME_QARA_INVASION
-	war_name = WAR_NAME_QARA_INVASION
-	sprite = 7
-	truce_days = 0
-	hostile_against_others = yes
-	is_permanent = no
-	can_ask_to_join_war = yes
-	check_de_jure_tier = KING # this scans all de jure kingdoms for the counties which are held by or vassals(or below) of selected character. Only valid if is_permanent = yes
-	
-	allowed_to_target_tributaries = no
-	
-	sort_priority = 100000
-	
-	
-	is_valid = {
-		always = yes
-	}
-
-	on_success = {
-		any_player = {
-			narrative_event = { id = TIME.111 }
-		}
-	}
-	
-	on_success_title = {
-		any_character = {
-			limit = { has_character_flag = is_timur_rukh }
-
-			add_claim = k_khorasan
-			add_claim = k_daylam
-			add_claim = k_mavarannahr
-			add_claim = k_khwarezmia
-			add_claim = k_sistan
-			add_claim = e_timurids
-			
-			wealth = 1000
-			prestige = 1000
-			piety = 500
-			
-			k_persia = { grant_title = PREV copy_title_laws = PREV }
-			
-			hidden_tooltip = {
-				any_title = {
-					limit = {
-						OR = {
-							de_jure_liege_or_above = k_persia
-							de_jure_liege_or_above = k_daylam
-						}
-						OR = {
-							owner = { is_liege_or_above = e_timurids }
-							owner = { has_landed_title = e_timurids }
-						}
-					}
-					grant_title = PREV
-				}
-			}
-			while = {
-				count = 2
-				spawn_unit = {
-					province = 646 # Tuul
-					attrition = 0
-					troops = {
-						light_cavalry = { 2750 2750 }
-						horse_archers = { 2250 2250 }
-						knights = { 500 500 }
-					}
-				}
-			}
-			character_event = { id = HFP.41090 days = 1 }
-		}
-		any_character = {
-			limit = { has_character_flag = is_timur_umar }
-			
-			add_claim = k_khorasan
-			add_claim = k_daylam
-			add_claim = k_mavarannahr
-			add_claim = k_khwarezmia
-			add_claim = k_persia
-			add_claim = e_timurids
-
-			wealth = 1000
-			prestige = 1000
-			piety = 500
-			
-			k_sistan = { grant_title = PREV copy_title_laws = PREV }
-			
-			hidden_tooltip = {
-				any_title = {
-					limit = {
-						de_jure_liege_or_above = k_sistan
-						OR = {
-							owner = { is_liege_or_above = e_timurids }
-							owner = { has_landed_title = e_timurids }
-						}
-					}
-					grant_title = PREV
-				}
-			}
-			while = {
-				count = 2
-				spawn_unit = {
-					province = 906 # Tuul
-					attrition = 0
-					troops = {
-						light_cavalry = { 2750 2750 }
-						horse_archers = { 2250 2250 }
-						knights = { 500 500 }
-					}
-				}
-			}
-			character_event = { id = HFP.41090 days = 1 }
-		}
-		any_character = {
-			limit = { has_character_flag = is_timur_jahan }
-			
-			add_claim = k_sistan
-			add_claim = k_daylam
-			add_claim = k_mavarannahr
-			add_claim = k_khwarezmia
-			add_claim = k_persia
-			add_claim = e_timurids
-
-			wealth = 1000
-			prestige = 1000
-			piety = 500
-
-			k_khorasan = { grant_title = PREV copy_title_laws = PREV }
-			
-			hidden_tooltip = {
-				any_title = {
-					limit = {
-						de_jure_liege_or_above = k_khorasan
-						OR = {
-							owner = { is_liege_or_above = e_timurids }
-							owner = { has_landed_title = e_timurids }
-						}
-					}
-					grant_title = PREV
-				}
-			}
-			while = {
-				count = 2
-				spawn_unit = {
-					province = 906 # Tuul
-					attrition = 0
-					troops = {
-						light_cavalry = { 2750 2750 }
-						horse_archers = { 2250 2250 }
-						knights = { 500 500 }
-					}
-				}
-			}
-			character_event = { id = HFP.41090 days = 1 }
-		}
-		
-		ROOT = {
-			set_global_flag = timur_defeated
-			disband_event_forces = yes
-			vassalize_or_take_under_title = {
-				title = k_mesopotamia
-				enemy = FROM
-				same_religion = yes # Only vassalize rulers of my religion
-				is_religious = yes
-				type = invasion
-			}
-			hidden_tooltip = {
-				any_title = {
-					limit = {
-						OR = {
-							de_jure_liege_or_above = k_mesopotamia
-							de_jure_liege_or_above = k_armenia
-							region = world_middle_east_mesopotamia
-							region = world_steppe_west
-							region = world_europe
-						}
-						OR = {
-							owner = { is_liege_or_above = e_timurids }
-							owner = { has_landed_title = e_timurids }
-						}
-					}
-					grant_title = PREV
-				}
-			}
-			while = {
-				count = 10
-				spawn_unit = {
-					province = 906 # Tuul
-					attrition = 0
-					troops =
-					{
-						light_cavalry = { 2750 2750 }
-						horse_archers = { 2250 2250 }
-						knights = { 500 500 }
-					}
-				}
-			}
-			add_claim = k_sistan
-			add_claim = k_daylam
-			add_claim = k_mavarannahr
-			add_claim = k_khwarezmia
-			add_claim = k_persia
-			if = {
-				limit = {
-					OR = {
-						this_has_lame_nickname_trigger = yes
-						has_nickname = no
-					}
-				}
-				random_list = {
-					10 = { give_nickname = nick_the_holy }
-					10 = { give_nickname = nick_the_glorious }
-					10 = { give_nickname = nick_the_lionheart }
-					10 = { give_nickname = nick_the_great }
-					10 = { give_nickname = nick_the_hammer }
-					10 = { give_nickname = nick_the_magnificent }
-				}
-			}
-		}
-		FROM = {
-			any_demesne_title = {
-				limit = { 
-					tier = EMPEROR
-				}
-				unsafe_destroy_landed_title = THIS
-			}
-			
-			k_daylam = { grant_title = PREV copy_title_laws = PREV }
-			hidden_tooltip = {
-				any_title = {
-					limit = {
-						OR = {
-							de_jure_liege_or_above = k_daylam
-							de_jure_liege_or_above = k_caucasian_albania
-						}
-						OR = {
-							owner = { is_liege_or_above = e_timurids }
-							owner = { has_landed_title = e_timurids }
-						}
-					}
-					grant_title = PREV
-				}
-			}
-			
-			add_claim = k_sistan
-			add_claim = k_khorasan
-			add_claim = k_persia
-			add_claim = e_timurids
-			religion = sunni
-			
-			spawn_unit = {
-				province = 903 # Tuul
-				attrition = 0
-				troops = {
-					light_cavalry = { 2750 2750 }
-					horse_archers = { 2250 2250 }
-					knights = { 500 500 }
-				}
-			}
-			
-			character_event = { id = HFP.41090 days = 1 }
-			narrative_event = { id = TIMUEX.101 days = 5 }
-			disband_event_forces = yes
-			set_government_type = feudal_government
-			clear_wealth = yes
-			prestige = -5000
-			piety = -10000
-		}
-	}
-
-	on_fail = {
-		ROOT = {
-			show_scope_change = no
-			prestige = -1000
-		}
-		FROM = {
-			show_scope_change = no
-			prestige = 1000
-		}
-	}
-	
-	on_invalidation = {
-		ROOT = {
-			show_scope_change = no
-			piety = 2500
-		}
-	}
-
-	on_reverse_demand = {
-		ROOT = {
-			show_scope_change = no
-			prestige = -2000
-			disband_event_forces = yes
-			transfer_scaled_wealth = {
-				to = FROM
-				value = 4.0
-			}
-		}
-		FROM = {
-			show_scope_change = no
-			prestige = 2000
-		}
-	}
-
-	attacker_ai_victory_worth = {
-		factor = 100
-	}
-	
-	attacker_ai_defeat_worth = {
-		factor = 100
-	}
-
-	defender_ai_victory_worth = {
-		factor = -1 # always accept
-	}
-	
-	defender_ai_defeat_worth = {
-		factor = 150
-	}
-}
+#qara_special_cb = { #CB for Qara Qoyunlu to invade when Timurids reach a certain area
+#	name = CB_NAME_QARA_INVASION
+#	war_name = WAR_NAME_QARA_INVASION
+#	sprite = 7
+#	truce_days = 0
+#	hostile_against_others = yes
+#	is_permanent = no
+#	can_ask_to_join_war = yes
+#	check_de_jure_tier = KING # this scans all de jure kingdoms for the counties which are held by or vassals(or below) of selected character. Only valid if is_permanent = yes
+#	
+#	allowed_to_target_tributaries = no
+#	
+#	sort_priority = 100000
+#	
+#	
+#	is_valid = {
+#		always = yes
+#	}
+#
+#	on_success = {
+#		any_player = {
+#			narrative_event = { id = TIME.111 }
+#		}
+#	}
+#	
+#	on_success_title = {
+#		any_character = {
+#			limit = { has_character_flag = is_timur_rukh }
+#
+#			add_claim = k_khorasan
+#			add_claim = k_daylam
+#			add_claim = k_mavarannahr
+#			add_claim = k_khwarezmia
+#			add_claim = k_sistan
+#			add_claim = e_timurids
+#			
+#			wealth = 1000
+#			prestige = 1000
+#			piety = 500
+#			
+#			k_persia = { grant_title = PREV copy_title_laws = PREV }
+#			
+#			hidden_tooltip = {
+#				any_title = {
+#					limit = {
+#						OR = {
+#							de_jure_liege_or_above = k_persia
+#							de_jure_liege_or_above = k_daylam
+#						}
+#						OR = {
+#							owner = { is_liege_or_above = e_timurids }
+#							owner = { has_landed_title = e_timurids }
+#						}
+#					}
+#					grant_title = PREV
+#				}
+#			}
+#			while = {
+#				count = 2
+#				spawn_unit = {
+#					province = 646 # Tuul
+#					attrition = 0
+#					troops = {
+#						light_cavalry = { 2750 2750 }
+#						horse_archers = { 2250 2250 }
+#						knights = { 500 500 }
+#					}
+#				}
+#			}
+#			character_event = { id = HFP.41090 days = 1 }
+#		}
+#		any_character = {
+#			limit = { has_character_flag = is_timur_umar }
+#			
+#			add_claim = k_khorasan
+#			add_claim = k_daylam
+#			add_claim = k_mavarannahr
+#			add_claim = k_khwarezmia
+#			add_claim = k_persia
+#			add_claim = e_timurids
+#
+#			wealth = 1000
+#			prestige = 1000
+#			piety = 500
+#			
+#			k_sistan = { grant_title = PREV copy_title_laws = PREV }
+#			
+#			hidden_tooltip = {
+#				any_title = {
+#					limit = {
+#						de_jure_liege_or_above = k_sistan
+#						OR = {
+#							owner = { is_liege_or_above = e_timurids }
+#							owner = { has_landed_title = e_timurids }
+#						}
+#					}
+#					grant_title = PREV
+#				}
+#			}
+#			while = {
+#				count = 2
+#				spawn_unit = {
+#					province = 906 # Tuul
+#					attrition = 0
+#					troops = {
+#						light_cavalry = { 2750 2750 }
+#						horse_archers = { 2250 2250 }
+#						knights = { 500 500 }
+#					}
+#				}
+#			}
+#			character_event = { id = HFP.41090 days = 1 }
+#		}
+#		any_character = {
+#			limit = { has_character_flag = is_timur_jahan }
+#			
+#			add_claim = k_sistan
+#			add_claim = k_daylam
+#			add_claim = k_mavarannahr
+#			add_claim = k_khwarezmia
+#			add_claim = k_persia
+#			add_claim = e_timurids
+#
+#			wealth = 1000
+#			prestige = 1000
+#			piety = 500
+#
+#			k_khorasan = { grant_title = PREV copy_title_laws = PREV }
+#			
+#			hidden_tooltip = {
+#				any_title = {
+#					limit = {
+#						de_jure_liege_or_above = k_khorasan
+#						OR = {
+#							owner = { is_liege_or_above = e_timurids }
+#							owner = { has_landed_title = e_timurids }
+#						}
+#					}
+#					grant_title = PREV
+#				}
+#			}
+#			while = {
+#				count = 2
+#				spawn_unit = {
+#					province = 906 # Tuul
+#					attrition = 0
+#					troops = {
+#						light_cavalry = { 2750 2750 }
+#						horse_archers = { 2250 2250 }
+#						knights = { 500 500 }
+#					}
+#				}
+#			}
+#			character_event = { id = HFP.41090 days = 1 }
+#		}
+#		
+#		ROOT = {
+#			set_global_flag = timur_defeated
+#			disband_event_forces = yes
+#			vassalize_or_take_under_title = {
+#				title = k_mesopotamia
+#				enemy = FROM
+#				same_religion = yes # Only vassalize rulers of my religion
+#				is_religious = yes
+#				type = invasion
+#			}
+#			hidden_tooltip = {
+#				any_title = {
+#					limit = {
+#						OR = {
+#							de_jure_liege_or_above = k_mesopotamia
+#							de_jure_liege_or_above = k_armenia
+#							region = world_middle_east_mesopotamia
+#							region = world_steppe_west
+#							region = world_europe
+#						}
+#						OR = {
+#							owner = { is_liege_or_above = e_timurids }
+#							owner = { has_landed_title = e_timurids }
+#						}
+#					}
+#					grant_title = PREV
+#				}
+#			}
+#			while = {
+#				count = 10
+#				spawn_unit = {
+#					province = 906 # Tuul
+#					attrition = 0
+#					troops =
+#					{
+#						light_cavalry = { 2750 2750 }
+#						horse_archers = { 2250 2250 }
+#						knights = { 500 500 }
+#					}
+#				}
+#			}
+#			add_claim = k_sistan
+#			add_claim = k_daylam
+#			add_claim = k_mavarannahr
+#			add_claim = k_khwarezmia
+#			add_claim = k_persia
+#			if = {
+#				limit = {
+#					OR = {
+#						this_has_lame_nickname_trigger = yes
+#						has_nickname = no
+#					}
+#				}
+#				random_list = {
+#					10 = { give_nickname = nick_the_holy }
+#					10 = { give_nickname = nick_the_glorious }
+#					10 = { give_nickname = nick_the_lionheart }
+#					10 = { give_nickname = nick_the_great }
+#					10 = { give_nickname = nick_the_hammer }
+#					10 = { give_nickname = nick_the_magnificent }
+#				}
+#			}
+#		}
+#		FROM = {
+#			any_demesne_title = {
+#				limit = { 
+#					tier = EMPEROR
+#				}
+#				unsafe_destroy_landed_title = THIS
+#			}
+#			
+#			k_daylam = { grant_title = PREV copy_title_laws = PREV }
+#			hidden_tooltip = {
+#				any_title = {
+#					limit = {
+#						OR = {
+#							de_jure_liege_or_above = k_daylam
+#							de_jure_liege_or_above = k_caucasian_albania
+#						}
+#						OR = {
+#							owner = { is_liege_or_above = e_timurids }
+#							owner = { has_landed_title = e_timurids }
+#						}
+#					}
+#					grant_title = PREV
+#				}
+#			}
+#			
+#			add_claim = k_sistan
+#			add_claim = k_khorasan
+#			add_claim = k_persia
+#			add_claim = e_timurids
+#			religion = sunni
+#			
+#			spawn_unit = {
+#				province = 903 # Tuul
+#				attrition = 0
+#				troops = {
+#					light_cavalry = { 2750 2750 }
+#					horse_archers = { 2250 2250 }
+#					knights = { 500 500 }
+#				}
+#			}
+#			
+#			character_event = { id = HFP.41090 days = 1 }
+#			narrative_event = { id = TIMUEX.101 days = 5 }
+#			disband_event_forces = yes
+#			set_government_type = feudal_government
+#			clear_wealth = yes
+#			prestige = -5000
+#			piety = -10000
+#		}
+#	}
+#
+#	on_fail = {
+#		ROOT = {
+#			show_scope_change = no
+#			prestige = -1000
+#		}
+#		FROM = {
+#			show_scope_change = no
+#			prestige = 1000
+#		}
+#	}
+#	
+#	on_invalidation = {
+#		ROOT = {
+#			show_scope_change = no
+#			piety = 2500
+#		}
+#	}
+#
+#	on_reverse_demand = {
+#		ROOT = {
+#			show_scope_change = no
+#			prestige = -2000
+#			disband_event_forces = yes
+#			transfer_scaled_wealth = {
+#				to = FROM
+#				value = 4.0
+#			}
+#		}
+#		FROM = {
+#			show_scope_change = no
+#			prestige = 2000
+#		}
+#	}
+#
+#	attacker_ai_victory_worth = {
+#		factor = 100
+#	}
+#	
+#	attacker_ai_defeat_worth = {
+#		factor = 100
+#	}
+#
+#	defender_ai_victory_worth = {
+#		factor = -1 # always accept
+#	}
+#	
+#	defender_ai_defeat_worth = {
+#		factor = 150
+#	}
+#}
 
 seljuk_special_cb = {
 	name = CB_NAME_SELJUK_INVASION

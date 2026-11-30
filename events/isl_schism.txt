@@ -1,39 +1,58 @@
 namespace = Isls
 
 narrative_event = {
-	id = 	Isls.500
+	id = Isls.500
 	title = EVTNAMEIsls.005
 	desc = EVTDESCIsls.005
 	
-	picture = GFX_jerusalem_captured_muslims_soa
+	picture = GFX_evt_kaaba
+	border = GFX_event_narrative_frame_religion
 	
 	is_triggered_only = yes
 	
 	option = {
-		name = EVTOPTAIsls.001
+		trigger = {
+			religion_group = christian
+		}
+		name = "By God.."
+	}
+	option = {
+		trigger = {
+			religion_group = muslim
+		}
+		name = "Ya Allah, may the Shia lead us true."
+	}
+	option = {
+		trigger = {
+			NOR = {
+				religion_group = christian
+				religion_group = muslim
+			}
+		}
+		name = "Currious development.."
 	}
 }
 
 # The Schism Mended
 narrative_event = {
-	id = 	Isls.005
+	id = Isls.005
 	title = EVTNAMEIsls.005
-	desc = EVTDESCIsls.005
+	desc = "As all of the important areas of the Shia has been conquered, we are now ready to unite Islam under one belive and one way. For this tast, many imams have been gathered and many convoys have been prepared ready to be send away to anyone who follows Islam. Now is the time to spread the word that the followers of Ali will lead Islam troughout the times to come."
 	
 	picture = GFX_jerusalem_captured_muslims_soa
+	border = GFX_event_narrative_frame_religion
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = EVTOPTAIsls.001
 
-
+		religion = shiite
 		if = {
 			limit = { religion = shiite }
 			set_parent_religion = { religion = sunni parent = shiite }
 			set_parent_religion = { religion = ibadi parent = shiite }
 		}
-
 
 		set_global_flag = isl_schism_mended
 		give_nickname = nick_the_saint
@@ -47,6 +66,7 @@ narrative_event = {
 				narrative_event = { id = Isls.006 }	
 			}
 		}
+		any_player = { narrative_event = { id = Isls.500 days = 1 } }
 	}
 }
 
@@ -57,6 +77,7 @@ narrative_event = {
 	desc = EVTDESCIsls.006
 	
 	picture = GFX_Hagia_sofia_muslim
+	border = GFX_event_narrative_frame_religion
 	
 	is_triggered_only = yes
 	

@@ -2,14 +2,33 @@ namespace = Unii
 
 narrative_event = {
 	id = Unii.1000
-	title = UNIINAME1000
+	title = "Al-Islam United"
 	desc = UNIIDESC1000
 	
-	picture = GFX_jerusalem_captured_muslims_soa
+	picture = GFX_evt_moors
+	border = GFX_event_narrative_frame_war
 	
 	is_triggered_only = yes
 	
 	option = {
-		name = EVTOPTAUnii.001
+		trigger = {
+			religion_group = christian
+		}
+		name = "We must do something!"
+	}
+	option = {
+		trigger = {
+			religion_group = muslim
+		}
+		name = "Ameen.."
+	}
+	option = {
+		trigger = {
+			NOR = {
+				religion_group = christian
+				religion_group = muslim
+			}
+		}
+		name = "Concerning.."
 	}
 }

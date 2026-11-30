@@ -61,13 +61,8 @@ decisions = {
 					religion = shiite
 				}
 			}
-			c_byzantion = {
-				location = {
-					show_scope_change = no
-					religion = shiite
-				}
-			}
-			c_herat = {
+			completely_controls = c_cairo
+			c_cairo = {
 				location = {
 					show_scope_change = no
 					religion = shiite
@@ -77,14 +72,18 @@ decisions = {
 		effect = {
 			prestige = 5000
 			piety = 5000
-			narrative_event = { id = Isls.005 tooltip = EVTTOOLTIPIsls.005 }
 			set_global_flag = isl_schism_mended
 			set_character_flag = mended_schism_isl
-			if = {
-				limit = {
-					has_character_flag = mended_schism_isl
+			custom_tooltip = {
+				text = "The preperations to unify Islam under the belive of the Shia will begin."
+				hidden_tooltip = {
+					if = {
+						limit = {
+							has_character_flag = mended_schism_isl
+						}
+						narrative_event = { id = Isls.005 } # and myself
+					}
 				}
-				narrative_event = { id = Isls.500 } # and myself
 			}
 		}
 		ai_will_do = {

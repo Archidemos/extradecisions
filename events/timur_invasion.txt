@@ -230,9 +230,23 @@ character_event = {
 			trait="trickster"
 		}
 		new_character = {
+			save_event_target_as = umar_shaikh
 			set_father = ROOT
 			set_mother = event_target:chulpan
 			set_character_flag = is_timur_umar
+		}
+		create_character = {
+			name = "Qutlugh Tarkan"
+			age = 25
+			dynasty = random
+			religion = sunni
+			culture = turkish
+			female = yes
+			random_traits = yes
+		}
+		new_character = {
+			save_event_target_as = umar_shaikh_wife
+			add_spouse = event_target:umar_shaikh
 		}
 		create_character = {
 			name="Jahangir" 
@@ -247,9 +261,23 @@ character_event = {
 			trait="drunkard"
 		}
 		new_character = {
+			save_event_target_as = jahangir
 			set_father = ROOT
 			set_mother = event_target:chulpan
 			set_character_flag = is_timur_jahan
+		}
+		create_character = {
+			name = "Nur Jahan"
+			age = 22
+			dynasty = random
+			religion = sunni
+			culture = turkish
+			female = yes
+			random_traits = yes
+		}
+		new_character = {
+			save_event_target_as = jahangir_wife
+			add_spouse = event_target:jahangir
 		}
 		create_character = {
 			name="Miran Shah"
@@ -263,9 +291,23 @@ character_event = {
 			trait="just"
 		}
 		new_character = {
+			save_event_target_as = miran_shah
 			set_father = ROOT
 			set_mother = event_target:chulpan
 			set_character_flag = is_timur_miran
+		}
+		create_character = {
+			name = "Sevin Beg"
+			age = 21
+			dynasty = random
+			religion = sunni
+			culture = turkish
+			female = yes
+			random_traits = yes
+		}
+		new_character = {
+			save_event_target_as = miran_shah_wife
+			add_spouse = event_target:miran_shah
 		}
 		create_character = {
 			name="Shah Rukh"
@@ -280,9 +322,183 @@ character_event = {
 			trait="patient"
 		}
 		new_character = {
+			save_event_target_as = shah_rukh
 			set_father = ROOT
 			set_mother = event_target:chulpan
 			set_character_flag = is_timur_rukh
+		}
+		create_character = {
+			name = "Gawhar Shad"
+			age = 23
+			dynasty = random
+			religion = sunni
+			culture = turkish
+			female = yes
+			random_traits = yes
+		}
+		new_character = {
+			save_event_target_as = shah_rukh_wife
+			add_spouse = event_target:shah_rukh
+		}
+		
+		create_character = { #Umar Shaikh's children
+			name="Pir Muhammad"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:umar_shaikh
+			set_mother = event_target:umar_shaikh_wife
+		}
+		create_character = {
+			name="Rustam"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:umar_shaikh
+			set_mother = event_target:umar_shaikh_wife
+		}
+		create_character = {
+			name="Iskandar"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:umar_shaikh
+			set_mother = event_target:umar_shaikh_wife
+		}
+		create_character = {
+			name="Bayqara"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:umar_shaikh
+			set_mother = event_target:umar_shaikh_wife
+		}
+
+		create_character = { #Jahangir's children
+			name="Muhammad Sultan"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:jahangir
+			set_mother = event_target:jahangir_wife
+		}
+		create_character = {
+			name="Pir Muhammad"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:jahangir
+			set_mother = event_target:jahangir_wife
+		}
+
+		create_character = { #Miran Shah's children
+			name="Khalil Sultan"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:miran_shah
+			set_mother = event_target:miran_shah_wife
+		}
+		create_character = {
+			name="Sultan Muhammad"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:miran_shah
+			set_mother = event_target:miran_shah_wife
+		}
+
+		create_character = { #Shah Rukh's children
+			name="Ulugh Beg"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:shah_rukh
+			set_mother = event_target:shah_rukh_wife
+		}
+		create_character = {
+			name="Ibrahim Sultan"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:shah_rukh
+			set_mother = event_target:shah_rukh_wife
+		}
+		create_character = {
+			name="Muhammad Juki"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:shah_rukh
+			set_mother = event_target:shah_rukh_wife
+		}
+		create_character = {
+			name="Baysunghur"
+			age = 29
+			health = 8
+			dynasty = 800
+			religion="sunni"
+			culture=turkish
+			random_traits = yes
+		}
+		new_character = {
+			set_father = event_target:shah_rukh
+			set_mother = event_target:shah_rukh_wife
 		}
 	}
 }
@@ -823,7 +1039,7 @@ narrative_event = { #Event for the Timurids when they conquer Esfahan to either 
 		narrative_event = { id = MP.100 days = 1 }
 		character_event = { id = HFP.41090 days = 1 }
 		character_event = { id = TIME.107 days = 100 }
-		create_bloodline = { type = bloodline_timur }
+		#create_bloodline = { type = bloodline_timur }
 		any_player = { narrative_event = { id = TIME.106 days = 1 } }
 	}
 	
@@ -948,665 +1164,665 @@ character_event = {
 	}
 }
 
-narrative_event = { #Event for the Timurids when they reach the peak of Iraq and Qara Qoyunlu invades
-	id = TIME.108
-	title = "EVTNAMEILKH108"
-	desc = "EVTDESCILKH108"
-	is_triggered_only = yes
-	
-	picture = "GFX_evt_mongols"
-	border = "GFX_event_narrative_frame_war"
-
-	only_independent = yes
-
-	trigger = { #Wont fire if the Timurids settle as Iqta/Feudal
-		has_landed_title = e_timurids
-		FROM = { title = c_deir }
-		FROM = { is_nomadic = yes }
-		NOT = { has_global_flag = qara_qoyunlu_spawned }
-	}
-
-	option = { #To War!
-		name = TIMEOPT10
-		ai_chance = { factor = 100 }
-		set_global_flag = qara_qoyunlu_spawned
-		activate_title = { title = e_qara_qoyunlu status = yes }
-			
-		if = {
-			limit = {
-				has_global_flag = qara_yusuf_born
-			}
-			if = {
-				limit = {
-					any_independent_ruler = {
-						has_character_flag = qara_yusuf_born
-						demesne_size = 1
-						ai = yes
-					}
-				}
-				log = "Temujin exists as independent ai"
-				random_independent_ruler = {
-					limit = {
-						has_character_flag = qara_yusuf_born
-						ai = yes
-					}
-					any_demesne_title = {
-						limit = {
-							tier = EMPEROR
-						}
-						set_title_flag = to_be_destroyed
-					}
-					e_qara_qoyunlu = {
-						grant_title = PREV
-						add_law = succ_ultimogeniture
-					}
-					any_demesne_title = {
-						limit = {
-							has_title_flag = to_be_destroyed
-						}
-						activate_title = { title = THIS status = no }
-						destroy_landed_title = THIS
-					}
-					wealth = 12000
-					prestige = 10000
-					set_character_flag = is_special_character
-					set_character_flag = qara_yusuf_invader
-					character_event = { id = TIME.109 } # Spawn troops
-					character_event = { id = TIME.104 days = 1 } # Spawn population
-				}
-				break = yes
-			}
-			if = {
-				limit = {
-					NOT = {
-						e_qara_qoyunlu = {
-							holder_scope = {
-								always = yes
-							}
-						}
-					}
-				}
-				log = "Real Temujin didn't recieve title"
-				create_character = {
-					random_traits = yes
-					dynasty=800
-					religion = shiite
-					culture = turkish
-					female = no
-					age = 24
-					attributes = {
-						martial = 12
-					}
-					trait = brilliant_strategist
-					trait = ambitious
-					trait = diligent
-					trait = brave
-				}
-				new_character = {
-					e_qara_qoyunlu = {
-						set_title_landless = { title = THIS status = yes }
-						set_title_flag = temporary_landless_title
-						grant_title = PREV
-						add_law = succ_ultimogeniture
-					}
-					set_defacto_liege = THIS
-					if = {
-						limit = {
-							has_dlc = "Horse Lords"
-						}
-						set_government_type = nomadic_government
-					}
-					if = {
-						limit = {
-							NOT = { has_dlc = "Horse Lords" }
-						}
-						set_government_type = tribal_government
-					}
-					wealth = 12000
-					prestige = 10000
-					set_character_flag = qara_yusuf_invader
-					character_event = { id = TIME.102 } # Spawn courtiers
-					character_event = { id = TIME.109 } # Spawn troops
-					character_event = { id = TIME.104 days = 1 } # Spawn population
-				}
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					e_qara_qoyunlu = {
-						holder_scope = { always = yes }
-					}
-				}
-			}
-			log = "Spawning Temujin for invasion"
-			create_character = {
-				name="Qara Yusuf"
-				dynasty=random
-				age = 38
-				attributes = {
-					martial=9
-					diplomacy=8
-					intrigue=5
-					stewardship=7
-				}
-				health = 6
-				fertility = 0.7
-				religion="shiite"
-				culture=turkish
-				trait="brave"
-				trait="ambitious"
-				trait="diligent"
-				trait="cavalry_leader"
-				trait="brilliant_strategist"
-			}
-			new_character = {
-				set_character_flag = qara_yusuf_born
-				set_character_flag = is_special_character
-				e_qara_qoyunlu = {
-					set_title_landless = { title = THIS status = yes }
-					grant_title = PREV
-					add_law = succ_ultimogeniture
-				}
-				set_defacto_liege = THIS
-				if = {
-					limit = {
-						has_dlc = "Horse Lords"
-					}
-					set_government_type = nomadic_government
-				}
-				if = {
-					limit = {
-						NOT = { has_dlc = "Horse Lords" }
-					}
-					set_government_type = tribal_government
-				}
-				wealth = 12000
-				prestige = 10000
-				piety = 5000
-				population = 50000
-				set_character_flag = qara_yusuf_invader
-				#character_event = { id = TIME.110 } # Spawn Temujins generals
-				character_event = { id = TIME.102 } # Spawn courtiers
-				character_event = { id = TIME.109 } # Spawn troops
-				character_event = { id = TIME.104 days = 1 } # Spawn population
-			}
-		}			
-		695 = {
-			kingdom = {
-				e_qara_qoyunlu = {
-					holder_scope = {
-						unsafe_war = {
-							casus_belli = qara_special_cb
-							target = PREVPREVPREV
-							thirdparty_title = PREVPREV
-						}
-					}
-				}
-			}
-		}
-		any_playable_ruler = {
-			limit = { ai = no }
-			if = {
-				limit = {
-					OR = {
-						has_power_omen_modifier_trigger = yes
-						has_battle_omen_modifier_trigger = yes
-					}
-				}
-				set_character_flag = negative_event_flag # For the scrying outcome calculation...
-			}
-		}
-	}
-}
-# Spawn Qara Qoyunlu troops
-character_event = {
-	id = TIME.109
-	hide_window = yes
-	is_triggered_only = yes
-	
-	immediate = {
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 697 # Tuul
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-		spawn_unit = {
-			province = 686 # Khilok
-			attrition = 0
-			troops =
-			{
-				light_cavalry = { 2750 2750 }
-				horse_archers = { 2250 2250 }
-				knights = { 500 500 }
-			}
-		}
-	}
-}
-
-character_event = {
-	id = TIME.110
-	hide_window = yes
-	is_triggered_only = yes
-	
-	immediate = {
-		create_character = {
-			name = "Manuel III"
-			age = 49
-			dynasty = random
-			religion = shiite
-			culture = greek
-			female = yes
-			random_traits = yes
-		}
-		new_character = {
-			save_event_target_as = manuel
-			add_spouse = ROOT
-		}
-		create_character = {
-			name="Shah Muhammad"
-			age = 27
-			#dynasty = 800
-			religion="shiite"
-			culture=turkish
-			attributes = {
-				martial=10
-				diplomacy=4
-				intrigue=6
-				stewardship=6
-			}
-			trait="brave"
-			trait="strong"
-			trait="quick"
-			trait="diligent"
-			trait="brilliant_strategist"
-			trait="trickster"
-		}
-		new_character = {
-			set_father = ROOT
-			set_mother = event_target:manuel
-		}
-		create_character = {
-			name="Qara Iskander" 
-			age = 26
-			#dynasty = 800
-			religion="shiite"
-			culture=turkish
-			trait="skilled_tactician"
-			trait="wroth"
-			trait="just"
-			trait="drunkard"
-		}
-		new_character = {
-			set_father = ROOT
-			set_mother = event_target:manuel
-		}
-		create_character = {
-			name="Jahan Shah"
-			age = 24
-			#dynasty = 800
-			religion="shiite"
-			culture=turkish
-			trait="skilled_tactician"
-			trait="gregarious"
-			trait="just"
-		}
-		new_character = {
-			set_father = ROOT
-			set_mother = event_target:manuel
-		}
-		create_character = {
-			name="Abu Said"
-			age = 29
-			#dynasty = 800
-			religion="shiite"
-			culture=turkish
-			trait="skilled_tactician"
-			trait="hunter"
-			trait="kind"
-			trait="patient"
-		}
-		new_character = {
-			set_father = ROOT
-			set_mother = event_target:manuel
-		}
-	}
-}
+#narrative_event = { #Event for the Timurids when they reach the peak of Iraq and Qara Qoyunlu invades
+#	id = TIME.108
+#	title = "EVTNAMEILKH108"
+#	desc = "EVTDESCILKH108"
+#	is_triggered_only = yes
+#	
+#	picture = "GFX_evt_mongols"
+#	border = "GFX_event_narrative_frame_war"
+#
+#	only_independent = yes
+#
+#	trigger = { #Wont fire if the Timurids settle as Iqta/Feudal
+#		has_landed_title = e_timurids
+#		FROM = { title = c_deir }
+#		FROM = { is_nomadic = yes }
+#		NOT = { has_global_flag = qara_qoyunlu_spawned }
+#	}
+#
+#	option = { #To War!
+#		name = TIMEOPT10
+#		ai_chance = { factor = 100 }
+#		set_global_flag = qara_qoyunlu_spawned
+#		activate_title = { title = e_qara_qoyunlu status = yes }
+#			
+#		if = {
+#			limit = {
+#				has_global_flag = qara_yusuf_born
+#			}
+#			if = {
+#				limit = {
+#					any_independent_ruler = {
+#						has_character_flag = qara_yusuf_born
+#						demesne_size = 1
+#						ai = yes
+#					}
+#				}
+#				log = "Temujin exists as independent ai"
+#				random_independent_ruler = {
+#					limit = {
+#						has_character_flag = qara_yusuf_born
+#						ai = yes
+#					}
+#					any_demesne_title = {
+#						limit = {
+#							tier = EMPEROR
+#						}
+#						set_title_flag = to_be_destroyed
+#					}
+#					e_qara_qoyunlu = {
+#						grant_title = PREV
+#						add_law = succ_ultimogeniture
+#					}
+#					any_demesne_title = {
+#						limit = {
+#							has_title_flag = to_be_destroyed
+#						}
+#						activate_title = { title = THIS status = no }
+#						destroy_landed_title = THIS
+#					}
+#					wealth = 12000
+#					prestige = 10000
+#					set_character_flag = is_special_character
+#					set_character_flag = qara_yusuf_invader
+#					character_event = { id = TIME.109 } # Spawn troops
+#					character_event = { id = TIME.104 days = 1 } # Spawn population
+#				}
+#				break = yes
+#			}
+#			if = {
+#				limit = {
+#					NOT = {
+#						e_qara_qoyunlu = {
+#							holder_scope = {
+#								always = yes
+#							}
+#						}
+#					}
+#				}
+#				log = "Real Temujin didn't recieve title"
+#				create_character = {
+#					random_traits = yes
+#					dynasty=800
+#					religion = shiite
+#					culture = turkish
+#					female = no
+#					age = 24
+#					attributes = {
+#						martial = 12
+#					}
+#					trait = brilliant_strategist
+#					trait = ambitious
+#					trait = diligent
+#					trait = brave
+#				}
+#				new_character = {
+#					e_qara_qoyunlu = {
+#						set_title_landless = { title = THIS status = yes }
+#						set_title_flag = temporary_landless_title
+#						grant_title = PREV
+#						add_law = succ_ultimogeniture
+#					}
+#					set_defacto_liege = THIS
+#					if = {
+#						limit = {
+#							has_dlc = "Horse Lords"
+#						}
+#						set_government_type = nomadic_government
+#					}
+#					if = {
+#						limit = {
+#							NOT = { has_dlc = "Horse Lords" }
+#						}
+#						set_government_type = tribal_government
+#					}
+#					wealth = 12000
+#					prestige = 10000
+#					set_character_flag = qara_yusuf_invader
+#					character_event = { id = TIME.102 } # Spawn courtiers
+#					character_event = { id = TIME.109 } # Spawn troops
+#					character_event = { id = TIME.104 days = 1 } # Spawn population
+#				}
+#			}
+#		}
+#		if = {
+#			limit = {
+#				NOT = {
+#					e_qara_qoyunlu = {
+#						holder_scope = { always = yes }
+#					}
+#				}
+#			}
+#			log = "Spawning Temujin for invasion"
+#			create_character = {
+#				name="Qara Yusuf"
+#				dynasty=random
+#				age = 38
+#				attributes = {
+#					martial=9
+#					diplomacy=8
+#					intrigue=5
+#					stewardship=7
+#				}
+#				health = 6
+#				fertility = 0.7
+#				religion="shiite"
+#				culture=turkish
+#				trait="brave"
+#				trait="ambitious"
+#				trait="diligent"
+#				trait="cavalry_leader"
+#				trait="brilliant_strategist"
+#			}
+#			new_character = {
+#				set_character_flag = qara_yusuf_born
+#				set_character_flag = is_special_character
+#				e_qara_qoyunlu = {
+#					set_title_landless = { title = THIS status = yes }
+#					grant_title = PREV
+#					add_law = succ_ultimogeniture
+#				}
+#				set_defacto_liege = THIS
+#				if = {
+#					limit = {
+#						has_dlc = "Horse Lords"
+#					}
+#					set_government_type = nomadic_government
+#				}
+#				if = {
+#					limit = {
+#						NOT = { has_dlc = "Horse Lords" }
+#					}
+#					set_government_type = tribal_government
+#				}
+#				wealth = 12000
+#				prestige = 10000
+#				piety = 5000
+#				population = 50000
+#				set_character_flag = qara_yusuf_invader
+#				#character_event = { id = TIME.110 } # Spawn Temujins generals
+#				character_event = { id = TIME.102 } # Spawn courtiers
+#				character_event = { id = TIME.109 } # Spawn troops
+#				character_event = { id = TIME.104 days = 1 } # Spawn population
+#			}
+#		}			
+#		695 = {
+#			kingdom = {
+#				e_qara_qoyunlu = {
+#					holder_scope = {
+#						unsafe_war = {
+#							casus_belli = qara_special_cb
+#							target = PREVPREVPREV
+#							thirdparty_title = PREVPREV
+#						}
+#					}
+#				}
+#			}
+#		}
+#		any_playable_ruler = {
+#			limit = { ai = no }
+#			if = {
+#				limit = {
+#					OR = {
+#						has_power_omen_modifier_trigger = yes
+#						has_battle_omen_modifier_trigger = yes
+#					}
+#				}
+#				set_character_flag = negative_event_flag # For the scrying outcome calculation...
+#			}
+#		}
+#	}
+#}
+## Spawn Qara Qoyunlu troops
+#character_event = {
+#	id = TIME.109
+#	hide_window = yes
+#	is_triggered_only = yes
+#	
+#	immediate = {
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 697 # Tuul
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#		spawn_unit = {
+#			province = 686 # Khilok
+#			attrition = 0
+#			troops =
+#			{
+#				light_cavalry = { 2750 2750 }
+#				horse_archers = { 2250 2250 }
+#				knights = { 500 500 }
+#			}
+#		}
+#	}
+#}
+#
+#character_event = {
+#	id = TIME.110
+#	hide_window = yes
+#	is_triggered_only = yes
+#	
+#	immediate = {
+#		create_character = {
+#			name = "Manuel III"
+#			age = 49
+#			dynasty = random
+#			religion = shiite
+#			culture = greek
+#			female = yes
+#			random_traits = yes
+#		}
+#		new_character = {
+#			save_event_target_as = manuel
+#			add_spouse = ROOT
+#		}
+#		create_character = {
+#			name="Shah Muhammad"
+#			age = 27
+#			#dynasty = 800
+#			religion="shiite"
+#			culture=turkish
+#			attributes = {
+#				martial=10
+#				diplomacy=4
+#				intrigue=6
+#				stewardship=6
+#			}
+#			trait="brave"
+#			trait="strong"
+#			trait="quick"
+#			trait="diligent"
+#			trait="brilliant_strategist"
+#			trait="trickster"
+#		}
+#		new_character = {
+#			set_father = ROOT
+#			set_mother = event_target:manuel
+#		}
+#		create_character = {
+#			name="Qara Iskander" 
+#			age = 26
+#			#dynasty = 800
+#			religion="shiite"
+#			culture=turkish
+#			trait="skilled_tactician"
+#			trait="wroth"
+#			trait="just"
+#			trait="drunkard"
+#		}
+#		new_character = {
+#			set_father = ROOT
+#			set_mother = event_target:manuel
+#		}
+#		create_character = {
+#			name="Jahan Shah"
+#			age = 24
+#			#dynasty = 800
+#			religion="shiite"
+#			culture=turkish
+#			trait="skilled_tactician"
+#			trait="gregarious"
+#			trait="just"
+#		}
+#		new_character = {
+#			set_father = ROOT
+#			set_mother = event_target:manuel
+#		}
+#		create_character = {
+#			name="Abu Said"
+#			age = 29
+#			#dynasty = 800
+#			religion="shiite"
+#			culture=turkish
+#			trait="skilled_tactician"
+#			trait="hunter"
+#			trait="kind"
+#			trait="patient"
+#		}
+#		new_character = {
+#			set_father = ROOT
+#			set_mother = event_target:manuel
+#		}
+#	}
+#}
 
 narrative_event = { #Event for everyone about the Timurids being defeated by Qara Qoyunlu
 	id = TIME.111

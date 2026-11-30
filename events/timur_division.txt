@@ -1,0 +1,573 @@
+namespace = TIMDIV
+
+character_event = { #Event to grant Nomad Succession Nerf to players
+	id = TIMDIV.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_timurids
+		NOT = { has_global_flag = fully_divided_timurids }
+	}
+	
+	immediate = {
+		random_dynasty_member = { #Khorasan
+			limit = {
+				is_heir = no
+				is_female = no
+				#is_landed = no
+				is_adult = yes
+				is_alive = yes
+				is_offmap_ruler = no
+				NOT = { has_landed_title = e_timurids }
+			}
+			set_character_flag = khan_of_timur_khorasan
+		}
+		random_dynasty_member = { #Persia
+			limit = {
+				is_heir = no
+				NOT = { has_character_flag = khan_of_timur_khorasan }
+				is_female = no
+				is_adult = yes
+				is_alive = yes
+				is_offmap_ruler = no
+			}
+			set_character_flag = khan_of_timur_persia
+		}
+		random_dynasty_member = { #Sistan
+			limit = {
+				is_heir = no
+				NOT = {
+					OR = {
+						has_character_flag = khan_of_timur_khorasan
+						has_character_flag = khan_of_timur_persia
+					}
+				}
+				is_female = no
+				is_adult = yes
+				is_alive = yes
+				is_offmap_ruler = no
+				NOT = { has_landed_title = e_timurids }
+			}
+			set_character_flag = khan_of_timur_sistan
+		}
+		random_dynasty_member = { #Mesopotamia
+			limit = {
+				is_heir = no
+				NOT = {
+					OR = {
+						has_character_flag = khan_of_timur_khorasan
+						has_character_flag = khan_of_timur_persia
+						has_character_flag = khan_of_timur_sistan
+					}
+				}
+				is_female = no
+				is_adult = yes
+				is_alive = yes
+				is_offmap_ruler = no
+				NOT = { has_landed_title = e_timurids }
+			}
+			set_character_flag = khan_of_timur_mesopotamia
+		}
+		random_dynasty_member = { #Rest
+			limit = {
+				is_heir = no
+				NOT = {
+					OR = {
+						has_character_flag = khan_of_timur_khorasan
+						has_character_flag = khan_of_timur_persia
+						has_character_flag = khan_of_timur_sistan
+						has_character_flag = khan_of_timur_mesopotamia
+					}
+				}
+				is_female = no
+				is_adult = yes
+				is_alive = yes
+				is_offmap_ruler = no
+				NOT = { has_landed_title = e_timurids }
+			}
+			set_character_flag = khan_of_timur_rest
+		}
+		current_heir = { narrative_event = { id = TIMDIV.2 days = 2 } }
+		set_global_flag = fully_divided_timurids
+	}
+}
+
+narrative_event = {
+	id = TIMDIV.2
+	title = "The Death of Timur"
+	desc = "The previous Khan, upon his death, dictated the division of the empire. As successor, I am expected to follow through on this to maintain stability. Despite the succession of new Khan's to their respective regions, they must answer to me."
+	
+	picture = GFX_evt_timur_army_march
+	border = GFX_event_narrative_frame_war
+	
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = world_persia_conquered_tim
+		set_global_flag = world_middle_east_mesopotamia_conquered_tim
+		set_global_flag = world_asia_minor_conquered_tim
+	}
+
+	option = {	# Original with all Khanates
+		name = "A Gathering Storm..."
+		
+		custom_tooltip = {
+			text = "The Empire of Timur will be shattered into pieces and given away by your family members. They will recieve event spawned units and claims on eachother, as will you. Therefore, the decision to Restore Timur's Legacy will be unlocked too."
+			hidden_tooltip = {
+				random_dynasty_member = { #Khorasan
+					limit = {
+						has_character_flag = khan_of_timur_khorasan
+					}
+					save_event_target_as = khan_of_timur_khorasan_title
+					add_character_modifier = {
+						name = timur_heir_disaster
+						years = 5
+					}
+					
+					add_claim = k_sistan
+					add_claim = k_daylam
+					add_claim = k_mavarannahr
+					add_claim = k_khwarezmia
+					add_claim = k_persia
+					add_claim = e_timurids
+			
+					wealth = 2500
+					prestige = 1500
+					piety = 1000
+
+					c_mosul = {
+						grant_title = event_target:khan_of_timur_khorasan_title
+						event_target:khan_of_timur_khorasan_title = { capital = PREV }
+					}
+					k_khorasan = { grant_title = event_target:khan_of_timur_khorasan_title }
+					
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_khorasan
+									de_jure_liege_or_above = k_kafarestan
+								}
+								OR = {
+									owner = { is_liege_or_above = e_timurids }
+									owner = { has_landed_title = e_timurids }
+								}
+							}
+							grant_title = event_target:khan_of_timur_khorasan_title
+						}
+					}
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+			
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+					character_event = { id = HFP.41090 days = 1 }
+				}
+				random_dynasty_member = { #Mesopotamia
+					limit = {
+						has_character_flag = khan_of_timur_mesopotamia
+					}
+					save_event_target_as = khan_of_timur_mesopotamia_title
+					add_character_modifier = {
+						name = timur_heir_disaster
+						years = 5
+					}
+					
+					add_claim = k_sistan
+					add_claim = k_daylam
+					add_claim = k_mavarannahr
+					add_claim = k_khwarezmia
+					add_claim = k_persia
+					
+					c_baghdad = {
+						grant_title = event_target:khan_of_timur_mesopotamia_title
+						event_target:khan_of_timur_mesopotamia_title = { capital = PREV }
+					}
+					k_mesopotamia = { grant_title = event_target:khan_of_timur_mesopotamia_title }
+					
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_mesopotamia
+									#region = world_middle_east_mesopotamia
+								}
+								OR = {
+									owner = { is_liege_or_above = e_timurids }
+									owner = { has_landed_title = e_timurids }
+								}
+							}
+							grant_title = event_target:khan_of_timur_mesopotamia_title
+						}
+					}
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+			
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+					character_event = { id = HFP.41090 days = 1 }
+				}
+		
+				random_dynasty_member = { #Persia
+					limit = {
+						has_character_flag = khan_of_timur_persia 
+					}
+					save_event_target_as = khan_of_timur_persia_title
+					add_character_modifier = {
+						name = timur_heir_disaster
+						years = 5
+					}
+			
+					add_claim = k_khorasan
+					add_claim = k_daylam
+					add_claim = k_mavarannahr
+					add_claim = k_khwarezmia
+					add_claim = k_sistan
+					add_claim = e_timurids
+					
+					wealth = 2500
+					prestige = 1500
+					piety = 1000
+					
+					c_rayy = {
+						grant_title = event_target:khan_of_timur_persia_title
+						event_target:khan_of_timur_persia_title = { capital = PREV }
+					}
+					k_persia = { grant_title = event_target:khan_of_timur_persia_title }
+					
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_persia
+									region = world_central_persia
+								}
+								OR = {
+									owner = { is_liege_or_above = e_timurids }
+									owner = { has_landed_title = e_timurids }
+								}
+							}
+							grant_title = event_target:khan_of_timur_persia_title
+						}
+					}
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+			
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+					character_event = { id = HFP.41090 days = 1 }
+				}
+				
+				random_dynasty_member = { #Sistan
+					limit = {
+						has_character_flag = khan_of_timur_sistan
+					}
+					save_event_target_as = khan_of_timur_sistan_title
+					add_character_modifier = {
+						name = timur_heir_disaster
+						years = 5
+					}
+					
+					add_claim = k_khorasan
+					add_claim = k_daylam
+					add_claim = k_mavarannahr
+					add_claim = k_khwarezmia
+					add_claim = k_persia
+					add_claim = e_timurids
+			
+					wealth = 2500
+					prestige = 1500
+					piety = 1000
+					
+					c_sistan = {
+						grant_title = event_target:khan_of_timur_sistan_title
+						event_target:khan_of_timur_sistan_title = { capital = PREV }
+					}
+					k_sistan = { grant_title = event_target:khan_of_timur_sistan_title }
+					
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_sistan
+									region = world_sistan
+								}
+								OR = {
+									owner = { is_liege_or_above = e_timurids }
+									owner = { has_landed_title = e_timurids }
+								}
+							}
+							grant_title = event_target:khan_of_timur_sistan_title
+						}
+					}
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+			
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+					character_event = { id = HFP.41090 days = 1 }
+				}
+		
+				random_dynasty_member = { #The rest
+					limit = {
+						has_character_flag = khan_of_timur_rest
+					}
+					save_event_target_as = khan_of_timur_rest_title
+					add_character_modifier = {
+						name = timur_heir_disaster
+						years = 5
+					}
+				
+					add_claim = k_sistan
+					add_claim = k_daylam
+					add_claim = k_mavarannahr
+					add_claim = k_khwarezmia
+					add_claim = k_persia
+					add_claim = e_timurids
+			
+					wealth = 2500
+					prestige = 1500
+					piety = 1000
+
+					c_mosul = {
+						grant_title = event_target:khan_of_timur_rest_title
+						event_target:khan_of_timur_rest_title = { capital = PREV }
+					}
+					k_aljazira = { grant_title = event_target:khan_of_timur_rest_title }
+					
+					hidden_tooltip = {
+						any_title = {
+							limit = {
+								OR = {
+									de_jure_liege_or_above = k_aljazira
+									de_jure_liege_or_above = k_armenia
+									de_jure_liege_or_above = k_anatolia
+									region = world_asia_minor
+									region = world_steppe_west
+									region = world_europe
+								}
+								OR = {
+									owner = { is_liege_or_above = e_timurids }
+									owner = { has_landed_title = e_timurids }
+								}
+							}
+							grant_title = event_target:khan_of_timur_rest_title
+						}
+					}
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+			
+					spawn_unit = {
+						province = capital_scope
+						#home = capital_scope
+						#owner = ROOT
+						attrition = 0
+						troops = {
+							light_cavalry = { 2750 2750 }
+							horse_archers = { 2250 2250 }
+							knights = { 500 500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+					character_event = { id = HFP.41090 days = 1 }
+				}
+		
+				save_event_target_as = timur_khan_heir
+				
+				c_bukhara = {
+					grant_title = event_target:timur_khan_heir
+					event_target:timur_khan_heir = { capital = PREV }
+				}
+				k_mavarannahr = { grant_title = event_target:timur_khan_heir }
+	
+				add_character_modifier = {
+					name = timur_heir_disaster
+					years = 5
+				}
+	
+				hidden_tooltip = {
+					any_title = {
+						limit = {
+							OR = {
+								de_jure_liege_or_above = k_mavarannahr
+								de_jure_liege_or_above = k_khwarezmia
+								region = world_transoxiana
+							}
+							OR = {
+								owner = { is_liege_or_above = e_timurids }
+								owner = { has_landed_title = e_timurids }
+							}
+						}
+						grant_title = event_target:timur_khan_heir
+					}
+				}
+
+				vassalize_or_take_under_title = {
+					title = k_mavarannahr
+					enemy = event_target:timur_khan_heir
+					type = claim
+				}
+				vassalize_or_take_under_title = {
+					title = k_khwarezmia
+					enemy = event_target:timur_khan_heir
+					type = claim
+				}
+		
+				spawn_unit = {
+					province = capital_scope
+					#home = capital_scope
+					#owner = ROOT
+					attrition = 0
+					troops = {
+						light_cavalry = { 2750 2750 }
+						horse_archers = { 2250 2250 }
+						knights = { 500 500 }
+					}
+					attrition = 0
+					maintenance_multiplier = 0
+					reinforces = no
+				}
+		
+				spawn_unit = {
+					province = capital_scope
+					#home = capital_scope
+					#owner = ROOT
+					attrition = 0
+					troops = {
+						light_cavalry = { 2750 2750 }
+						horse_archers = { 2250 2250 }
+						knights = { 500 500 }
+					}
+					attrition = 0
+					maintenance_multiplier = 0
+					reinforces = no
+				}
+				
+				add_claim = k_sistan
+				add_claim = k_khorasan
+				add_claim = k_persia
+				add_claim = e_timurids
+				religion = sunni
+				
+				character_event = { id = HFP.41090 days = 1 }
+				narrative_event = { id = TIMUEX.101 days = 5 }
+				clear_wealth = yes
+				
+				disband_event_forces = yes
+				set_global_flag = timur_defeated
+				unsafe_destroy_landed_title = e_timurids
+			}
+		}
+	}
+}

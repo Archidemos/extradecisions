@@ -15,14 +15,21 @@ narrative_event = { #Event to choose between Imperial or Republic
 		name = "The Caliphate will be proclaimed!"
 		ai_chance = { factor = 50 }
 		
-		piety = 5000
+		piety = 2500
 		ROOT = {
 			e_islam = {
 				grant_title = PREV
 				copy_title_laws = PREV
 				set_flag = forced_caliphate_government
-				set_name = "Khilafat al Islam"
+				#set_name = "Khilafat al Islam"
 				adjective = "Khilafat al Islam"
+			}
+			any_demesne_title = {
+				limit = {
+					tier = EMPEROR
+					NOT = { title = e_islam }
+				}
+				unsafe_destroy_landed_title = THIS
 			}
 		}
 		ROOT = {
@@ -42,6 +49,48 @@ narrative_event = { #Event to choose between Imperial or Republic
 			add_claim = d_aragon
 			add_claim = d_galicia
 			add_claim = d_porto	
+		}
+	    spawn_unit = {
+	           province = capital_scope
+	           home = capital_scope
+	           owner = ROOT
+	           troops = {
+					light_infantry = { 2500 2500 }
+					heavy_infantry = { 1000 1000 }
+					archers = { 1500 1500 }
+					light_cavalry = { 500 500 }
+					camel_cavalry = { 500 500 }
+	           }
+	           maintenance_multiplier = 0
+	           reinforces = no
+		}
+	    spawn_unit = {
+	           province = capital_scope
+	           home = capital_scope
+	           owner = ROOT
+	           troops = {
+					light_infantry = { 2500 2500 }
+					heavy_infantry = { 1000 1000 }
+					archers = { 1500 1500 }
+					light_cavalry = { 500 500 }
+					camel_cavalry = { 500 500 }
+	           }
+	           maintenance_multiplier = 0
+	           reinforces = no
+		}
+	    spawn_unit = {
+	           province = capital_scope
+	           home = capital_scope
+	           owner = ROOT
+	           troops = {
+					light_infantry = { 2500 2500 }
+					heavy_infantry = { 1000 1000 }
+					archers = { 1500 1500 }
+					light_cavalry = { 500 500 }
+					camel_cavalry = { 500 500 }
+	           }
+	           maintenance_multiplier = 0
+	           reinforces = no
 		}
 		custom_tooltip = {
 			text = "The de-jure of the Muslim World will be reshaped"
@@ -72,7 +121,9 @@ narrative_event = { #Event to choose between Imperial or Republic
 		name = "We are all human and i am simply its uniter"
 		ai_chance = { factor = 50 }
 		
+		wealth = 2500
 		prestige = 5000
+		piety = 5000
 		ROOT = {
 			primary_title = {
 				set_title_landless = { title = THIS status = yes }

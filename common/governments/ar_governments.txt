@@ -87,9 +87,6 @@ feudal_governments = {
 			FORT
 			HOSPITAL
 		}
-		
-		frame_suffix = "_nomadic"
-		
 		allowed_holdings_culture = { # Will not get the wrong government type penalty for tribes of the same culture
 			TRIBAL
 		}
@@ -101,8 +98,11 @@ feudal_governments = {
 		free_revoke_on_governments_religion = { # Tribal vassals of other religions can have their titles revoked for free
 			tribal_government
 		}
-		vassal_call_to_arms = {		
-		}
+		#vassal_call_to_arms = {
+		#	tribal_government
+		#	feudal_government
+		#}
+		frame_suffix = "_nomadic"
 		potential = {
 			OR = {
 				AND = {
@@ -114,7 +114,7 @@ feudal_governments = {
 				}
 				AND = {
 					primary_title = {
-						AND = {
+						OR = {
 							title = e_hre
 							has_law = succ_hre_elective
 						}
@@ -123,8 +123,6 @@ feudal_governments = {
 				#any_demesne_title = { has_flag = forced_hre_realm_government }
 			}
 			is_patrician = no
-			#NOT = { is_government_potential = roman_imperial_government }
-			#NOT = { is_government_potential = order_government }
 		}
 		
 		color = { 209 185 136 }

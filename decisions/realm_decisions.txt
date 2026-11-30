@@ -1576,7 +1576,7 @@ decisions = {
 		ai_check_interval = 24
 		
 		potential = {
-			NOT = { has_global_flag = hre_removed }
+			#NOT = { has_global_flag = hre_removed }
 			NOT = { has_global_flag = ar_hre_formed }
 			NOT = { has_landed_title = e_west_rome }
 			NOT = { has_landed_title = k_papal_state }
@@ -1612,17 +1612,9 @@ decisions = {
 			NOT = { trait = incapable }
 			prestige = 1000
 			realm_size = 230
-			has_landed_title = k_germany
-			conditional_tooltip = {
-				limit = {
-					start_date = 936.8.7
-				}
-				has_landed_title = k_italy
-			}
-			conditional_tooltip = {
-				limit = {
-					NOT = { start_date = 936.8.7 }
-				}
+			trigger_if = {
+				limit = { k_germany = { is_titular = no } }
+				has_landed_title = k_germany
 				custom_tooltip = {
 					text = FORM_THE_HRE_TT
 					any_demesne_title = {
@@ -1632,6 +1624,19 @@ decisions = {
 						}
 					}
 				}
+			}
+			trigger_if = {
+				limit = { k_germany = { is_titular = yes } }
+				has_landed_title = k_saxony
+				has_landed_title = k_franconia
+				has_landed_title = k_schwaben
+				has_landed_title = k_bavaria
+			}
+			conditional_tooltip = {
+				limit = {
+					start_date >= 936.8.7
+				}
+				has_landed_title = k_italy
 			}
 			conditional_tooltip = {
 				trigger = {
@@ -1643,9 +1648,7 @@ decisions = {
 		}
 		effect = {
 			if = {
-				limit = {
-					ai = no
-				}
+				limit = { ai = no }
 				scaled_wealth = -2
 			}
 			if = {
@@ -1718,6 +1721,7 @@ decisions = {
 		ai_check_interval = 24
 		
 		potential = {
+			start_date == 769.1.1
 			is_playable = yes
 			NOT = { has_global_flag = ar_hre_formed }
 			NOT = { has_landed_title = e_west_rome }

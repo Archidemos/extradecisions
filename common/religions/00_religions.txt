@@ -51,7 +51,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -120,7 +120,7 @@ christian = {
 		high_god_name = GOD_GOD
 
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -261,7 +261,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -331,7 +331,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -398,7 +398,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -572,7 +572,7 @@ christian = {
 		high_god_name = GOD_GOD
 
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -713,7 +713,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -774,7 +774,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -838,7 +838,7 @@ christian = {
 		high_god_name = GOD_GOD
 
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -901,7 +901,7 @@ christian = {
 		high_god_name = GOD_GOD
 
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -963,7 +963,7 @@ christian = {
 		high_god_name = GOD_GOD
 
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -1072,7 +1072,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -1194,7 +1194,7 @@ christian = {
 		scripture_name = THE_BIBLE
 		priest_title = PRIEST
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 		evil_god_names = {
 			SATAN LUCIFER THE_DEVIL
@@ -1251,7 +1251,7 @@ christian = {
 		priest_title = PRIEST
 		high_god_name = GOD_GOD
 		god_names = {
-			GOD_GOD GOD_THE_LORD GOD_JESUS GOD_THE_BLESSED_VIRGIN
+			GOD_GOD GOD_THE_LORD GOD_JESUS
 		}
 
 		evil_god_names = {
@@ -1818,6 +1818,56 @@ muslim = {
 		#intermarry = shiite
 		intermarry = sunni
 		intermarry = waqifi
+		intermarry = zaydi
+		intermarry = zikri
+	}
+
+	alevi = {
+		graphical_culture = muslimgfx
+		alternate_start = { has_alternate_start_parameter = { key = religion value = full_random } }
+
+		icon = 4
+		heresy_icon = 9
+
+		color = { 0.0 0.9 0.4 }
+		parent = shiite
+
+		crusade_name = JIHAD
+		scripture_name = THE_KORAN
+		priest_title = PIR
+
+		priests_can_marry = yes
+		psc_marriage = no
+		max_wives = 4
+		matrilineal_marriages = no
+		uses_decadence = yes
+
+		unit_modifier = {
+			retinuesize_perc = 1.0
+		}
+
+		landed_kin_prestige_bonus = yes
+		attacking_same_religion_piety_loss = yes
+		uses_jizya_tax = yes
+		
+		character_modifier = {
+			stewardship = 1
+			learning = 1
+		}
+		aggression = 1.0
+		allow_rivermovement = yes		
+		intermarry = druze
+		intermarry = haruri
+		intermarry = hurufi
+		intermarry = ibadi
+		intermarry = ismaili
+		intermarry = kharijite
+		intermarry = mahdiyya
+		intermarry = nabawiyya
+		intermarry = qarmatian
+		intermarry = shiite
+		intermarry = sunni
+		#intermarry = alevi
 		intermarry = zaydi
 		intermarry = zikri
 	}
@@ -3916,6 +3966,79 @@ zoroastrian_group = {
 		intermarry = indian_group
 	}
 
+	khurramite = {
+		graphical_culture = persiangfx
+		secondary_event_pictures = sunni
+		alternate_start = { has_alternate_start_parameter = { key = religion value = full_random } }
+
+		icon = 10
+		heresy_icon = 12
+
+		color = { 0.3 0.65 0.25 }
+
+		parent = zoroastrian
+
+		crusade_name = GREAT_HOLY_WAR
+		scripture_name = THE_GATHAS
+		high_god_name = GOD_AHURA_MAZDA
+		god_names = {
+			GOD_ZURVAN GOD_AHURA_MAZDA GOD_MANAH PROPHET_MAZDAK
+		}
+
+		unit_home_modifier = {
+			land_morale = 0.3
+			light_infantry_defensive = 0.3
+			heavy_infantry_defensive = 0.3
+			pikemen_defensive = 0.3
+			light_cavalry_defensive = 0.3
+			knights_defensive = 0.3
+			archers_defensive = 0.3
+			horse_archers_defensive = 0.3
+			camel_cavalry_defensive = 0.3
+			war_elephants_defensive = 0.3
+			key = "DEF_RELIGION_HOME_TERRITORY"
+		}
+		character_modifier = {
+			martial = 2
+			intrigue = 1
+			defensive_plot_power = 0.25
+			land_morale = 0.10
+		}
+		aggression = 1.0
+		allow_rivermovement = yes		
+		can_grant_divorce = yes
+		can_call_crusade = yes
+		join_crusade_if_bordering_hostile = yes
+		can_grant_invasion_cb = invasion
+		religious_clothing_head = 5
+		religious_clothing_priest = 5
+		divine_blood = no
+		pc_marriage = yes
+		bs_marriage = no
+		feminist = yes
+		female_temple_holders = yes
+		matrilineal_marriages = yes
+
+		intermarry = khurmazta
+		intermarry = mandaean
+		intermarry = manichean
+		#intermarry = mazdaki
+		intermarry = yazidi
+		intermarry = zoroastrian
+		intermarry = zurvanist
+
+		intermarry = zun_pagan
+		intermarry = zun_pagan_reformed
+		intermarry = bon
+		intermarry = bon_reformed
+		intermarry = muslim
+		intermarry = nestorian
+		intermarry = tengri_pagan
+		intermarry = tengri_pagan_reformed
+		intermarry = jewish_group
+		intermarry = indian_group
+	}
+
 	mazdaki = {
 		graphical_culture = persiangfx
 		secondary_event_pictures = sunni
@@ -3949,10 +4072,9 @@ zoroastrian_group = {
 			key = "DEF_RELIGION_HOME_TERRITORY"
 		}
 		character_modifier = {
-			castle_tax_modifier = -0.25
-			city_tax_modifier = -0.25
-			temple_tax_modifier = -0.25
 			stewardship = 2
+			global_tax_modifier = 0.05
+			global_revolt_risk = -0.05
 		}
 		aggression = 1.0
 		allow_rivermovement = yes		

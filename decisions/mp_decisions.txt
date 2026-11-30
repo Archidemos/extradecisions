@@ -541,6 +541,46 @@ decisions = {
 			factor = 1
 		}
 	}
+
+	create_rum_seljuk = {
+		only_independent = yes
+		is_high_prio = yes
+		ai_check_interval = 1000
+		
+		potential = {
+			has_landed_title = e_seljuk_turks
+			NOT = { has_global_flag = spawned_rum_sel }
+		}
+		allow = {
+			ROOT = {
+				has_landed_title = e_seljuk_turks
+				#has_character_flag = seljuk_himself
+				#completely_controls_region = world_asia_minor
+				completely_controls = k_anatolia
+				OR = {
+					completely_controls = k_nikaea
+					completely_controls = k_cilician
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = "You will give out the Kingdom of Anatolia to someone from your dynasty to establish the Seljuk Sultanate of Rum."
+				hidden_tooltip = {
+					ROOT = {
+						set_global_flag = spawned_rum_sel
+						set_character_flag = seljuk_conqeured_asia
+						set_global_flag = world_asia_minor_conquered_sel
+						character_event = { id = SELJEX.11 }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
 	buff_constantinople = {
 		only_independent = yes
 		is_high_prio = yes
@@ -991,7 +1031,7 @@ decisions = {
 			independent = yes
 			religion_group = christian
 			OR = {
-				has_landed_title = k_jerusalem
+				#has_landed_title = k_jerusalem
 				#has_landed_title = k_antioch
 				#has_landed_title = k_cyprus
 				any_realm_title = { has_title_flag = crusade_title }
@@ -1068,6 +1108,116 @@ decisions = {
 								light_infantry = { 1000 1000 }
 								light_cavalry = { 550 550 }
 								knights = { 400 400 }
+							}
+							attrition = 1.0
+							disband_on_peace = yes
+						}
+					}
+				}
+			}			
+			#ROOT = {
+			#	add_character_modifier = {
+			#		modifier = tiny_realm_exhaustion
+			#		years = 3
+			#	}
+			#}
+			hidden_tooltip = {
+				add_character_modifier = {
+					name = assassins_raise_troops_cooldown
+					hidden = yes
+					years = 6
+				}
+			}
+			sound_effect = pagan_warhorn
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	raise_jihad_army = {
+		is_high_prio = yes
+		ai_check_interval = 1
+		
+		potential = {
+			is_feudal = yes
+			independent = yes
+			religion_group = muslim
+			OR = {
+				any_realm_title = { has_title_flag = crusade_title }
+				trait = jihad_sultan
+				AND = {
+					government = order_government
+					religion_group = muslim
+				}
+			}
+			#NOT = { has_landed_title = k_celtic_christian }
+			NOT = { has_landed_title = k_orthodox }
+			NOT = { has_landed_title = k_papal_state }
+			NOT = { government = normal_chinese_government }
+			NOT = { government = warrior_order_government }
+		}
+		
+		allow = {
+			war = yes
+			conditional_tooltip = {
+				trigger = {
+					has_character_modifier = assassins_raise_troops_cooldown
+				}
+
+				custom_tooltip = {
+					text = assassins_raise_troops_cooldown_TT
+
+					always = no
+				}
+			}
+		}
+		
+		effect = {
+			if = {
+				limit = {
+					AND = {
+						date < 1200.1.1
+					}
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							owner = ROOT
+							province = PREV
+							home = PREV
+							troops = {
+								heavy_infantry = { 1000 1000 }
+								archers = { 500 500 }
+								light_infantry = { 750 750 }
+								light_cavalry = { 350 350 }
+								camel_cavalry = { 200 200 }
+							}
+							attrition = 1.0
+							disband_on_peace = yes
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					AND = {
+						date >= 1200.1.1
+					}
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							owner = ROOT
+							province = PREV
+							home = PREV
+							troops = { #5000
+								heavy_infantry = { 1500 1500 }
+								archers = { 750 750 }
+								light_infantry = { 1000 1000 }
+								light_cavalry = { 550 550 }
+								camel_cavalry = { 400 400 }
 							}
 							attrition = 1.0
 							disband_on_peace = yes

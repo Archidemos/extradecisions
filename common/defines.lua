@@ -265,7 +265,7 @@ NDiplomacy = {
 	OFFER_VASSALIZATION_INTERACTION_THRESHOLD_FOR_NO = 25000,
 	OFFER_VASSALIZATION_INTERACTION_THRESHOLD_FOR_YES = 25,
 	OFFER_VASSALIZATION_INTERACTION_MUST_HAVE_COST = 1,				-- Is having prestige/piety >= cost required for this action?
-	OFFER_VASSALIZATION_INTERACTION_ENABLED = 1,						-- Should this action be used at all?
+	OFFER_VASSALIZATION_INTERACTION_ENABLED = 0,						-- Should this action be used at all?
 
 	ASK_FOR_VASSALIZATION_INTERACTION_MONEY = 0,
 	ASK_FOR_VASSALIZATION_INTERACTION_PIETY = 0,
@@ -789,7 +789,7 @@ NDiplomacy = {
 },
 
 NCouncil = {
-	MONTHS_OF_DISCONTENT_COUNCIL = 24,
+	MONTHS_OF_DISCONTENT_COUNCIL = 48,
 	CHANGE_POSITION_COOLDOWN = 1,								-- How often councilors can change their attitude (ie discontent/loyalist/etc in months)
 	FAVOR_USE_DURATION = 36,									-- How long a favor last when used in council in amount of months
 	SUCCESSION_FAVOR_USE_DURATION = 120,						-- How long a succession voting favor last when used in council in amount of months
@@ -815,15 +815,15 @@ NSociety = {
 
 NInfamy = {
 	REALM_SIZE_BASE_MODIFIER = 1,
-	REALM_SIZE_GROWTH_MODIFIER = 0.125,							-- The bigger you are, the more dangerous you are, modifier for when nation is growing
+	REALM_SIZE_GROWTH_MODIFIER = 0.15,							-- The bigger you are, the more dangerous you are, modifier for when nation is growing
 	REALM_SIZE_SHRINK_MODIFIER = 0.1,							-- The bigger you are, the more dangerous you are, modifier for when nation is shrinking
 	WAR_REALM_CHANGE_VALUE = 0.55, 								-- How much base value for realm growth/shrink is worth in a war.
-	INDEPENDENCE_REALM_CHANGE_VALUE = 10.0,	 					-- How much base value for realm growth/shrink is worth when giving a vassal independence.
+	INDEPENDENCE_REALM_CHANGE_VALUE = 5.0,	 					-- How much base value for realm growth/shrink is worth when giving a vassal independence.
 	INHERITANCE_CHANGE_VALUE = 0.15,	 						-- How much base value for realm growth/shrink is worth when inheriting titles.
 	VASSAL_CHANGE_VALUE = 0.3,	 								-- How much base value for realm growth/shrink is worth when inheriting titles.
 	INFAMY_DECAY_BASE = 0.8,									-- How many percent that decay each month as base.
-	MIN_INFAMY_DECAY = 0.21,									-- The minimum infamy decay regardless of troop strength.
-	MAX_INFAMY_DECAY = 0.4,										-- The maximum infamy decay regardless of troop strength.
+	MIN_INFAMY_DECAY = 0.25,									-- The minimum infamy decay regardless of troop strength.
+	MAX_INFAMY_DECAY = 0.5,										-- The maximum infamy decay regardless of troop strength.
 	MILITARY_STRENGTH_DECAY_BASE = 600,							-- Divider on military strength value that is used for the logarithmic part of the decay value.
 	MAX_INFAMY_PER_WAR_PROVINCE = 15,							-- A single province taken in war can give at most this much threat
 	MIN_INFAMY_PER_WAR_PROVINCE = 2,							-- A single province taken in war can give at most this much threat
@@ -845,14 +845,14 @@ NCharacter = {
 	RAISED_TROOPS_VASSAL_OPINION_DAYS = 61,			-- After 61 days of having their troops raised, vassals will get -1 opinion more of you
 	MAX_GENERATED_TRAITS_FOR_HISTORICAL = 4,		-- Generate random traits up this number for adult historical characters
 	MUSLIM_NUM_WIVES_MONTHLY_PRESTIGE_BONUS = 0.4,	-- The prestige effect from each extra expected wife
-	MUSLIM_NUM_WIVES_MONTHLY_PRESTIGE_PENALTY = 1.0,-- The prestige effect from each lacking expected wife
-	PAGAN_NUM_CONSORTS_MONTHLY_PRESTIGE = 0.2,		-- The monthly prestige effect for pagans for each young Concubine
-	INBRED_TRAIT_CHANCE_FACTOR = 1.0,				-- Inbreeding: Multiplier to the base chance
-	LUNATIC_TRAIT_CHANCE_FACTOR = 0.2,				-- Inbreeding: Multiplier to the base chance
+	MUSLIM_NUM_WIVES_MONTHLY_PRESTIGE_PENALTY = 2.0,-- The prestige effect from each lacking expected wife
+	PAGAN_NUM_CONSORTS_MONTHLY_PRESTIGE = 0.1,		-- The monthly prestige effect for pagans for each young Concubine
+	INBRED_TRAIT_CHANCE_FACTOR = 1.5,				-- Inbreeding: Multiplier to the base chance
+	LUNATIC_TRAIT_CHANCE_FACTOR = 0.5,				-- Inbreeding: Multiplier to the base chance
 	INBRED_DIVINE_BLOOD_TRAIT_CHANCE_FACTOR = 0.2,	-- Inbreeding: Multiplier to the base chance
 	LUNATIC_DIVINE_BLOOD_TRAIT_CHANCE_FACTOR = 1.0,	-- Inbreeding: Multiplier to the base chance
 	MAX_LED_FACTIONS = 2,							-- Maximum number of led Factions
-	MAX_JOINED_FACTIONS = 2,						-- Maximum number of Factions a character can be a member of (including led factions)
+	MAX_JOINED_FACTIONS = 4,						-- Maximum number of Factions a character can be a member of (including led factions)
 	NON_AGGRESSION_PACT_BLOCKS_FACTIONS = 1,		-- DEFUNCT! MOVED TO GAME RULES -- If set to 1 then factions will be blocked for vassals that have a non-aggression pact with their liege.
 	PORTRAIT_ADULT_MALE_AGE_THRESHOLD = 15,			-- Male child to adult age portrait switch
 	PORTRAIT_ADULT_FEMALE_AGE_THRESHOLD = 15,		-- Female child to adult age portrait switch
@@ -925,25 +925,25 @@ NCharacter = {
 
 NTitle = {
 -- Monthly prestige from vassals
-	BARON_AS_VASSAL_PRESTIGE = 0.025,
-	COUNT_AS_VASSAL_PRESTIGE = 0.1,
-	DUKE_AS_VASSAL_PRESTIGE = 0.4,
-	KING_AS_VASSAL_PRESTIGE = 1.6,
+	BARON_AS_VASSAL_PRESTIGE = 0.015,
+	COUNT_AS_VASSAL_PRESTIGE = 0.05,
+	DUKE_AS_VASSAL_PRESTIGE = 0.25,
+	KING_AS_VASSAL_PRESTIGE = 1.0,
 	EMPEROR_AS_VASSAL_PRESTIGE = 3.2, 	-- Impossible, but needs to be here
 
 -- Monthly prestige from held titles
-	BARON_TITLE_PRESTIGE = 0.025,
-	COUNT_TITLE_PRESTIGE = 0.1,
-	DUKE_TITLE_PRESTIGE = 0.2,
-	KING_TITLE_PRESTIGE = 0.8,
-	EMPEROR_TITLE_PRESTIGE = 1.6,
+	BARON_TITLE_PRESTIGE = 0.015,
+	COUNT_TITLE_PRESTIGE = 0.05,
+	DUKE_TITLE_PRESTIGE = 0.1,
+	KING_TITLE_PRESTIGE = 0.3,
+	EMPEROR_TITLE_PRESTIGE = 1.0,
 
 -- Monthly prestige LOSS from each unlanded adult son
-	BARON_LANDLESS_SON_PRESTIGE = 0.025,
-	COUNT_LANDLESS_SON_PRESTIGE = 0.1,
-	DUKE_LANDLESS_SON_PRESTIGE = 0.4,
-	KING_LANDLESS_SON_PRESTIGE = 0.8,
-	EMPEROR_LANDLESS_SON_PRESTIGE = 1.0,
+	BARON_LANDLESS_SON_PRESTIGE = 0.1,
+	COUNT_LANDLESS_SON_PRESTIGE = 0.2,
+	DUKE_LANDLESS_SON_PRESTIGE = 0.5,
+	KING_LANDLESS_SON_PRESTIGE = 1.0,
+	EMPEROR_LANDLESS_SON_PRESTIGE = 2.0,
 
 -- Dynasty Prestige is the sum of current and previous holdings of all living and dead members of a dynasty
 	BARON_TITLE_DYNASTY_PRESTIGE = 1,
@@ -953,8 +953,8 @@ NTitle = {
 	EMPEROR_TITLE_DYNASTY_PRESTIGE = 40,
 
 -- Piety from giving titles to the Church or Holy Orders
-	BARON_GRANT_TO_CHURCH_PIETY = 25,
-	COUNT_GRANT_TO_CHURCH_PIETY = 50,
+	BARON_GRANT_TO_CHURCH_PIETY = 50,
+	COUNT_GRANT_TO_CHURCH_PIETY = 100,
 	DUKE_GRANT_TO_CHURCH_PIETY = 0,
 	KING_GRANT_TO_CHURCH_PIETY = 0,
 	EMPEROR_GRANT_TO_CHURCH_PIETY = 0,
@@ -962,51 +962,51 @@ NTitle = {
 -- Title Creation Cost
 	BARON_GOLD_CREATION_COST = 1, -- Unused, impossible
 	COUNT_GOLD_CREATION_COST = 100, -- Unused, impossible
-	DUKE_GOLD_CREATION_COST = 200,
-	KING_GOLD_CREATION_COST = 400,
-	EMPEROR_GOLD_CREATION_COST = 600,
+	DUKE_GOLD_CREATION_COST = 300,
+	KING_GOLD_CREATION_COST = 500,
+	EMPEROR_GOLD_CREATION_COST = 800,
 
 -- Title Creation Cost
 	BARON_PIETY_CREATION_COST = 0, -- Unused, impossible
 	COUNT_PIETY_CREATION_COST = 0, -- Unused, impossible
 	DUKE_PIETY_CREATION_COST = 0,
-	KING_PIETY_CREATION_COST = 200,
-	EMPEROR_PIETY_CREATION_COST = 400,
+	KING_PIETY_CREATION_COST = 300,
+	EMPEROR_PIETY_CREATION_COST = 500,
 
 -- Title Creation Prestige Gain
-	BARON_CREATION_PRESTIGE = 50, -- Granted when building a new settlement
-	COUNT_CREATION_PRESTIGE = 100, -- Unused, impossible
-	DUKE_CREATION_PRESTIGE = 200,
-	KING_CREATION_PRESTIGE = 400,
-	EMPEROR_CREATION_PRESTIGE = 800,
+	BARON_CREATION_PRESTIGE = 25, -- Granted when building a new settlement
+	COUNT_CREATION_PRESTIGE = 50, -- Unused, impossible
+	DUKE_CREATION_PRESTIGE = 100,
+	KING_CREATION_PRESTIGE = 200,
+	EMPEROR_CREATION_PRESTIGE = 350,
 
 -- Title Destruction Prestige Cost
 	BARON_DESTRUCTION_PRESTIGE_COST = 0, -- Unused, impossible
 	COUNT_DESTRUCTION_PRESTIGE_COST = 0, -- Unused, impossible
-	DUKE_DESTRUCTION_PRESTIGE_COST = 200,
-	KING_DESTRUCTION_PRESTIGE_COST = 400,
-	EMPEROR_DESTRUCTION_PRESTIGE_COST = 800,
+	DUKE_DESTRUCTION_PRESTIGE_COST = 100,
+	KING_DESTRUCTION_PRESTIGE_COST = 200,
+	EMPEROR_DESTRUCTION_PRESTIGE_COST = 400,
 
 -- Title Claiming Prestige Cost
-	BARON_CLAIM_PRESTIGE_COST = 150,
+	BARON_CLAIM_PRESTIGE_COST = 200,
 	COUNT_CLAIM_PRESTIGE_COST = 300,
-	DUKE_CLAIM_PRESTIGE_COST = 600,
-	KING_CLAIM_PRESTIGE_COST = 1200, -- Unused, impossible
-	EMPEROR_CLAIM_PRESTIGE_COST = 2400, -- Unused, impossible
+	DUKE_CLAIM_PRESTIGE_COST = 750,
+	KING_CLAIM_PRESTIGE_COST = 1500, -- Unused, impossible
+	EMPEROR_CLAIM_PRESTIGE_COST = 3000, -- Unused, impossible
 
 -- Title Revokation Prestige Cost
-	BARON_REVOKE_PRESTIGE_COST = 25,
-	COUNT_REVOKE_PRESTIGE_COST = 50,
-	DUKE_REVOKE_PRESTIGE_COST = 100,
-	KING_REVOKE_PRESTIGE_COST = 200,
-	EMPEROR_REVOKE_PRESTIGE_COST = 400, -- Unused, impossible
+	BARON_REVOKE_PRESTIGE_COST = 50,
+	COUNT_REVOKE_PRESTIGE_COST = 100,
+	DUKE_REVOKE_PRESTIGE_COST = 200,
+	KING_REVOKE_PRESTIGE_COST = 400,
+	EMPEROR_REVOKE_PRESTIGE_COST = 800, -- Unused, impossible
 
 -- Title Grant Decadence Reduction (Multiplied with current decadence)
-	BARON_GRANT_DECADENCE_RED = 0.05,
-	COUNT_GRANT_DECADENCE_RED = 0.1,
-	DUKE_GRANT_DECADENCE_RED = 0.15,
-	KING_GRANT_DECADENCE_RED = 0.25,
-	EMPEROR_GRANT_DECADENCE_RED = 0.5,
+	BARON_GRANT_DECADENCE_RED = 0,
+	COUNT_GRANT_DECADENCE_RED = 0,
+	DUKE_GRANT_DECADENCE_RED = 0,
+	KING_GRANT_DECADENCE_RED = 0,
+	EMPEROR_GRANT_DECADENCE_RED = 0,
 
 	CLAIM_VASSAL_TITLE_COST_MOD = 0.75,
 	CLAIM_DE_JURE_TITLE_COST_MOD = 0.5,
@@ -1031,7 +1031,7 @@ NTitle = {
 
 	ALLOW_DE_JURE_ASSIMILATION_ANYWHERE = 1,	-- If set to 0, will only assimilate duchy titles which contain the assimilating Kingdom's capital or border existing de jure land of that title
 
-	REQ_DUCHIES_FOR_KINGDOM_CREATION = 2, 		-- Number of held duchies required to create a kingdom (for rulers who are not already kings or emperors)
+	REQ_DUCHIES_FOR_KINGDOM_CREATION = 4, 		-- Number of held duchies required to create a kingdom (for rulers who are not already kings or emperors)
 	REQ_KINGDOMS_FOR_EMPIRE_CREATION = 2, 		-- Number of held kingdoms required to create an Empire (for rulers who are not already emperors)
 	TITULAR_TITLE_CREATION_COST_MULT = 2,		-- Titular titles are more expensive to create
 	BECOME_KING_TITLE_GOLD_CREATION_COST_MULT = 0.5,	-- The de-jure kingdom of your capital is cheaper to create with the become king ambition
@@ -1062,11 +1062,11 @@ NReligion = {
 	REFORM_RELIGION_MIN_HOLY_SITES = 3,				-- Number of holy sites you must control to reform a pagan faith
 	REFORM_RELIGION_PIETY_COST = 750,				-- Piety cost of reforming a pagan faith
 	AUTHORITY_FROM_HOLY_SITE = 0.1,					-- Authority from each holy site held
-	AUTHORITY_FROM_ANTIPOPE = -0.3,					-- Authority from each antipope
-	AUTHORITY_FROM_RELHEAD_PIETY = 0.02,			-- Authority from each 100 piety of religious head
-	AUTHORITY_FROM_IMMORAL_HEAD = -0.1,				-- Authority from having an immoral religious head
+	AUTHORITY_FROM_ANTIPOPE = -0.5,					-- Authority from each antipope
+	AUTHORITY_FROM_RELHEAD_PIETY = 0.01,			-- Authority from each 100 piety of religious head
+	AUTHORITY_FROM_IMMORAL_HEAD = -0.2,				-- Authority from having an immoral religious head
 	AUTHORITY_FROM_RELHEAD_DIPLOMACY = 0.05,		-- Authority from each 10 diplomacy of religious head
-	AUTHORITY_FROM_RELHEAD_HOLY_SITE = 0.05,		-- Authority from religious head controlling a holy site (does not stack)
+	AUTHORITY_FROM_RELHEAD_HOLY_SITE = 0.03,		-- Authority from religious head controlling a holy site (does not stack)
 	AUTHORITY_FROM_ORG_RELIGION = 0.2,				-- Authority from being an organized religionï¿½kiï¿½
 	DIVINE_BLOOD_FERTILITY_MULT = 0.25,				-- Fertility multiplier in a religious close kin marriage
 	ELECTOR_TITLE_CAMPAIGN_FUND_FACTOR = 1,			-- The effect of money in the Campaign Fund when the Pope is choosing a new Cardinal (money * factor)
@@ -1091,8 +1091,8 @@ NEconomy = {
 	BISHOP_TAX_TO_POPE_FACTOR = 0.1,				-- Bishops only pay half the tax to the Pope if they are loyal to him
 	BISHOP_TAX_TO_ANTI_POPE_FACTOR = 0.05,			-- Bishops only pay a quarter taxes to an Anti-Pope if they are loyal to him
 	DECADENCE_MODIFIER = 0.2,						-- Maximum effect of decadence, positive for low dec, negative for high
-	DECADENCE_PER_WEEK_OF_COMBAT = -0.04,			-- Decadence lost per 7 days of combat, for each participant in the combat
-	DECADENCE_PER_WEEK_OF_SIEGE = -0.008,			-- Decadence lost per 7 days of siege, for each participant in the siege
+	DECADENCE_PER_WEEK_OF_COMBAT = -0.15,			-- Decadence lost per 7 days of combat, for each participant in the combat
+	DECADENCE_PER_WEEK_OF_SIEGE = -0.035,			-- Decadence lost per 7 days of siege, for each participant in the siege
 	TRADEZONE_VALUE_MULT = 0.5,						-- Multiple on trade zone value in tradezone bonus to trade posts and cities
 	TRADE_ZONE_BONUS_MULTIPLIER = 0.01,				-- Trade posts get the trade zone value * 0.1 * this as a bonus
 	TRADE_ZONE_BONUS_MULT_CITY = 0.005,				-- Cities gain similar bonus for a tradepost being in the province
@@ -1145,9 +1145,9 @@ NEconomy = {
 },
 
 NDecadence = {
-	BASE_EMPEROR_GAIN = 0.1,
-	BASE_KING_GAIN = 0.1,
-	BASE_DUKE_GAIN = 0.1,
+	BASE_EMPEROR_GAIN = 0.5,
+	BASE_KING_GAIN = 0.3,
+	BASE_DUKE_GAIN = 0.2,
 	BASE_COUNT_GAIN = 0.1,
 	BASE_BARON_GAIN = 0.1,
 	BASE_UNLANDED_GAIN = 0.1,
@@ -1434,33 +1434,33 @@ NMilitary = {
 	BOTTLENECK_CHANCE_MAX = 100,
 	BOTTLENECK_CHOKE_TROOP_CAP = 300,		-- THIS IS SPARTAAAAAAAAA!!!!
 
-	REBEL_LEADER_MINIMUM_LIEGE_LEVY_MULT = 1, 	-- Leader of a civil war will always get at least this multiplier of levies from fellow rebels
+	REBEL_LEADER_MINIMUM_LIEGE_LEVY_MULT = 1.5, 	-- Leader of a civil war will always get at least this multiplier of levies from fellow rebels
 	CAPITAL_COUNTY_LIEGE_LEVY_MULT = 1,			-- Multiplier to liege levies in the capital county
 	CAPITAL_DUCHY_LIEGE_LEVY_MULT = 0.75,
 	CAPITAL_KINGDOM_LIEGE_LEVY_MULT = 0.5,
 	CAPITAL_EMPIRE_LIEGE_LEVY_MULT = 0.35,
 	OUTSIDE_LIEGE_LEVY_MULT = 0.25,				-- Multiplier to liege levies outside all capital regions
 
-	SUPPLY_CAPACITY = 31,						-- Amount of days of worth supply that a unit can hold.
-	OUT_OF_SUPPLY_ATTRITION_BASE = 0.001,		-- The attrition a unit that is out of supply takes.
-	OUT_OF_SUPPLY_ATTRITION_INCREASE = 0.0001,	-- The increase per tick of attrition a unit that is out of supply takes.
+	SUPPLY_CAPACITY = 25,						-- Amount of days of worth supply that a unit can hold.
+	OUT_OF_SUPPLY_ATTRITION_BASE = 0.002,		-- The attrition a unit that is out of supply takes.
+	OUT_OF_SUPPLY_ATTRITION_INCREASE = 0.0002,	-- The increase per tick of attrition a unit that is out of supply takes.
 	OUT_OF_SUPPLY_ATTRITION_TICK = 1,			-- The amount of days per tick for increase of attrition.
 	FORAGING_PILLAGE_MODIFIER = 0.15,			-- Modifies how much loot the army takes when re-supplying itself in enemy territory},
 
-	MONTHS_OF_UNDECIDED_WAR = 36,				-- Number of months before a war can be won by an attacker unless a major battle is won
+	MONTHS_OF_UNDECIDED_WAR = 30,				-- Number of months before a war can be won by an attacker unless a major battle is won
 	MAJOR_BATTLE_WARSCORE = 5.0,				-- The minimum warscore gain needed for a battle to be considered major
 
-	DEATH_MORALE_DAMAGE = 2.5,					-- How much morale damage is done by a soldier dying
+	DEATH_MORALE_DAMAGE = 3,					-- How much morale damage is done by a soldier dying
 
 	SHATTERED_RETREAT_ENABLED_COMBAT = 1,		-- Enables shattered retreat for combat if set to 1
 	SHATTERED_RETREAT_ENABLED_SIEGE = 0,		-- Enables shattered retreat for sieges if set to 1
 	SIMPLE_RETREAT_ENABLED_SIEGE = 0,			-- Enables simple retreat for sieges if set to 1
-	SHATTERED_RETREAT_HOSTILE_ATTRITION = 10,	-- Attrition taken when traversing hostile territory durring a shattered retreat (as a percentage)
-	SHATTERED_RETREAT_NEUTRAL_ATTRITION = 5,	-- Attrition taken when traversing neutral territory durring a shattered retreat (as a percentage)
+	SHATTERED_RETREAT_HOSTILE_ATTRITION = 20,	-- Attrition taken when traversing hostile territory durring a shattered retreat (as a percentage)
+	SHATTERED_RETREAT_NEUTRAL_ATTRITION = 10,	-- Attrition taken when traversing neutral territory durring a shattered retreat (as a percentage)
 	SHATTERED_RETREAT_FRIENDLY_ATTRITION = 0,	-- Attrition taken when traversing friendly territory durring a shattered retreat (as a percentage)
 
-	SHATTERED_RETREAT_MOVEMENT_MULTIPLIER = 1.3,-- Multiplier of unit movement speed when shattered
-	SHATTERED_RETREAT_MORALE_MULTIPLIER = 1.5,	-- Multiplier of morale regain when shattered
+	SHATTERED_RETREAT_MOVEMENT_MULTIPLIER = 1.0,-- Multiplier of unit movement speed when shattered
+	SHATTERED_RETREAT_MORALE_MULTIPLIER = 1.0,	-- Multiplier of morale regain when shattered
 
 	SHATTERED_RETREAT_PREFERRED_PROVINCES = 4,				-- Units will try to move at least this many provinces away in shattered retreat
 	SHATTERED_RETREAT_MAX_PROVINCES = 10,					-- Units can not move longer than this many provinces during a shattered retreat
@@ -1492,7 +1492,7 @@ NMilitary = {
 	AUTOMATICALLY_ACCEPTS_CALL_TO_ARMS = 0,					-- Whether allies (including players) automatically and instantly accept calls to arms or if they can refuse
 	AUTOMATICALLY_ACCEPTS_COALITION_CALLS = 1,				-- Whether coalition members are automatically added at the start of wars or if a normal call to arm invitation is sent
 
-	DESIRED_ALLIANCE_MULTIPLIER_STRENGTH_IN_WARS = 1.5,		-- As long as the AI is not that much stronger than the enemy, they keep calling allies into wars. Set to 0 to always call all allies into war
+	DESIRED_ALLIANCE_MULTIPLIER_STRENGTH_IN_WARS = 2.0,		-- As long as the AI is not that much stronger than the enemy, they keep calling allies into wars. Set to 0 to always call all allies into war
 
 	NOMAD_SUFFER_PAGAN_ATTRITION = 0,						-- Whether pagan nomads suffer attrition in pagan homelands
 	VASSALS_UNITE_AGAINST_TYRANNY = 1,						-- Will vassal automatically join wars against tyrants (revocation revolts, for example)

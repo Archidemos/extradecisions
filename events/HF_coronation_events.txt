@@ -1147,8 +1147,9 @@ letter_event = {
 	option = { #For the Pope
 		name = EVTOPTCHF30201
 		ai_chance = { factor = 10 }
-		trigger = { 
-			OR = { 
+		trigger = {
+			ai = yes
+			OR = {
 				has_landed_title = k_papal_state
 				has_landed_title = d_fraticelli
 			}
@@ -1158,7 +1159,8 @@ letter_event = {
 	option = { #For the Pope
 		name = EVTOPTCHF30201
 		ai_chance = { factor = 10 }
-		trigger = { 
+		trigger = {
+			ai = yes
 			OR = { 
 				has_landed_title = k_papal_state
 				has_landed_title = d_fraticelli
@@ -1801,7 +1803,7 @@ letter_event = {
 						}
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 2.5 min = 750 max = 1500 } 
+				transfer_scaled_wealth = { to = FROM value = 2.5 min = 450 max = 700 } 
 			}
 			if = { 
 				limit = {
@@ -1815,7 +1817,7 @@ letter_event = {
 						}
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 2 min = 600 max = 1200 } 
+				transfer_scaled_wealth = { to = FROM value = 2 min = 350 max = 600 } 
 			}
 			if = { 
 				limit = {  
@@ -1835,7 +1837,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.35 min = 500 max = 900 } 
+				transfer_scaled_wealth = { to = FROM value = 1.35 min = 250 max = 500 } 
 			}
 			if = { 
 				limit = {  
@@ -1853,7 +1855,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.25 min = 400 max = 750 } 
+				transfer_scaled_wealth = { to = FROM value = 1.25 min = 150 max = 450 } 
 			}
 			if = { 
 				limit = {  
@@ -1873,7 +1875,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.0 min = 350 max = 600 } 
+				transfer_scaled_wealth = { to = FROM value = 1.0 min = 100 max = 400 } 
 			}
 			if = { 
 				limit = { 
@@ -1891,7 +1893,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.95 min = 300 max = 500 } 
+				transfer_scaled_wealth = { to = FROM value = 0.95 min = 75 max = 300 } 
 			}
 			if = { 
 				limit = { 
@@ -1911,7 +1913,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.85 min = 250 max = 400 } 
+				transfer_scaled_wealth = { to = FROM value = 0.85 min = 55 max = 250 } 
 			}
 			if = { 
 				limit = { 
@@ -1929,7 +1931,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.75 min = 200 max = 350 } 
+				transfer_scaled_wealth = { to = FROM value = 0.75 min = 45 max = 200 } 
 			}
 			if = { 
 				limit = { 
@@ -1943,7 +1945,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.65 min = 175 max = 300 } 
+				transfer_scaled_wealth = { to = FROM value = 0.65 min = 35 max = 150 } 
 			}
 			if = { 
 				limit = { 
@@ -1955,7 +1957,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.5 min = 150 max = 250 } 
+				transfer_scaled_wealth = { to = FROM value = 0.5 min = 25 max = 100 } 
 			}
 		}
 		#Transfer scaled wealth based on Pope's opinion of you and your piety. - Emperor tier
@@ -1975,7 +1977,7 @@ letter_event = {
 						}
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 3 min = 950 max = 1750 } 
+				transfer_scaled_wealth = { to = FROM value = 3 min = 450 max = 700 } 
 			}
 			if = { 
 				limit = {
@@ -1989,7 +1991,7 @@ letter_event = {
 						}
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 2.5 min = 750 max = 1500 } 
+				transfer_scaled_wealth = { to = FROM value = 2.5 min = 350 max = 600 } 
 			}
 			if = { 
 				limit = {  
@@ -2009,7 +2011,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 2.0 min = 600 max = 1000 } 
+				transfer_scaled_wealth = { to = FROM value = 2.0 min = 250 max = 500 } 
 			}
 			if = { 
 				limit = {  
@@ -2027,7 +2029,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.75 min = 500 max = 850 } 
+				transfer_scaled_wealth = { to = FROM value = 1.75 min = 150 max = 450 } 
 			}
 			if = { 
 				limit = {  
@@ -2047,7 +2049,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.5 min = 450 max = 700 } 
+				transfer_scaled_wealth = { to = FROM value = 1.5 min = 100 max = 400 } 
 			}
 			if = { 
 				limit = { 
@@ -2065,7 +2067,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.35 min = 400 max = 600 } 
+				transfer_scaled_wealth = { to = FROM value = 1.35 min = 75 max = 300 } 
 			}
 			if = { 
 				limit = { 
@@ -2085,7 +2087,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 1.25 min = 350 max = 500 } 
+				transfer_scaled_wealth = { to = FROM value = 1.25 min = 55 max = 250 } 
 			}
 			if = { 
 				limit = { 
@@ -2103,7 +2105,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.95 min = 300 max = 450 } 
+				transfer_scaled_wealth = { to = FROM value = 0.95 min = 300 max = 200 } 
 			}
 			if = { 
 				limit = { 
@@ -2117,7 +2119,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.85 min = 275 max = 400 } 
+				transfer_scaled_wealth = { to = FROM value = 0.85 min = 275 max = 150 } 
 			}
 			if = { 
 				limit = { 
@@ -2129,7 +2131,7 @@ letter_event = {
 						} 
 					} 
 				} 
-				transfer_scaled_wealth = { to = FROM value = 0.75 min = 250 max = 350 } 
+				transfer_scaled_wealth = { to = FROM value = 0.75 min = 250 max = 100 } 
 			}
 		}
 		hidden_tooltip = { character_event = { id = HF.20300 } } #Go to budget event
