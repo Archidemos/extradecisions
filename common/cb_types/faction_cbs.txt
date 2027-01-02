@@ -51,6 +51,7 @@ cb_faction_dissolution = {
 	}
 
 	on_add = {
+		FROM = { narrative_event = { id = MP.600 } }
 		hidden_tooltip = { fire_haruspicy_event_effect = yes }
 		if = {
 			limit = { defender = { is_offmap_governor = offmap_china } }
@@ -114,7 +115,7 @@ cb_faction_dissolution = {
 		}
 
 		hidden_tooltip = {
-			check_if_reconquista_finished_effect = yes
+			#check_if_reconquista_finished_effect = yes
 			FROM = {
 				landless_pope_effect = yes
 			}

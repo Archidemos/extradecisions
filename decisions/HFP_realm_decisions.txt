@@ -2228,13 +2228,21 @@ decisions = {
 			war = no
 			NOT = { trait = incapable }
 			AND = {		#Control Czech, Poland & Rus
-				completely_controls = k_bohemia
-				completely_controls = k_poland
-				completely_controls = k_galicia
-				completely_controls = k_ruthenia
-				completely_controls = k_polotsk
-				completely_controls = k_vladimir
-				completely_controls = k_novgorod
+				k_bohemia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_poland = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_galicia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_ruthenia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_polotsk = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_vladimir = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_novgorod = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+				#completely_controls = k_bohemia
+				#completely_controls = k_poland
+				#completely_controls = k_galicia
+				#completely_controls = k_ruthenia
+				#completely_controls = k_polotsk
+				#completely_controls = k_vladimir
+				#completely_controls = k_novgorod
 			}
 			is_vice_royalty = no
 		}
@@ -2810,12 +2818,19 @@ decisions = {
 			war = no
 			is_adult = yes
 			has_landed_title = e_russia
-			completely_controls = k_galicia
-			completely_controls = k_ruthenia
-			completely_controls = k_novgorod
-			completely_controls = k_polotsk
-			completely_controls = k_vladimir
-			completely_controls = k_khazaria
+			k_galicia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_ruthenia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_novgorod = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_polotsk = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_vladimir = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_khazaria = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_galicia
+			#completely_controls = k_ruthenia
+			#completely_controls = k_novgorod
+			#completely_controls = k_polotsk
+			#completely_controls = k_vladimir
+			#completely_controls = k_khazaria
 		}
 		
 		effect = {

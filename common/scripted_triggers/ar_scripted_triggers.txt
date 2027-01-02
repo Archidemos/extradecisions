@@ -20,3 +20,21 @@ not_reclamation_check_trigger = {
 		}
 	}
 }
+
+
+prev_character_controls_this_entire_kingdom = { #Credits to Whizzer and Jon
+  custom_tooltip = {
+    text = prev_character_controls_this_entire_kingdom_tt
+    # Every county that is de jure part of the kingdom is in PREV's realm
+    # IE: There is no county title that is de jure part of the kingdom that is not in PREV's realm
+    NOT = {
+      any_de_jure_vassal_title = {
+        tier = COUNT
+        holder_scope = {
+          NOT = { character = PREVPREVPREV }
+          NOT = { top_liege = { character = PREVPREVPREVPREV } }
+        }
+      }
+    }
+  }
+}

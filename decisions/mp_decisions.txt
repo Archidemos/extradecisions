@@ -1246,6 +1246,112 @@ decisions = {
 		}
 	}
 
+<<<<<<< Updated upstream
+=======
+	raise_mongol_army = {
+		is_high_prio = yes
+		ai_check_interval = 1
+		
+		potential = {
+			is_feudal = yes
+			independent = yes
+			culture_group = altaic
+			NOR = {
+				has_landed_title = e_mongol_empire
+				has_landed_title = e_timurids
+				has_landed_title = e_seljuk_turks
+			}
+			#NOT = { has_landed_title = k_celtic_christian }
+			NOT = { has_landed_title = k_orthodox }
+			NOT = { has_landed_title = k_papal_state }
+			NOT = { government = normal_chinese_government }
+			NOT = { government = warrior_order_government }
+		}
+		
+		allow = {
+			war = yes
+			conditional_tooltip = {
+				trigger = {
+					has_character_modifier = assassins_raise_troops_cooldown
+				}
+
+				custom_tooltip = {
+					text = assassins_raise_troops_cooldown_TT
+
+					always = no
+				}
+			}
+		}
+		
+		effect = {
+			if = {
+				limit = {
+					AND = {
+						date < 1200.1.1
+					}
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							owner = ROOT
+							province = PREV
+							home = PREV
+							troops = {
+								light_cavalry = { 1000 1000 }
+								horse_archers = { 750 750 }
+								knights = { 250 250 }
+							}
+							attrition = 1.0
+							disband_on_peace = yes
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					AND = {
+						date >= 1200.1.1
+					}
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							owner = ROOT
+							province = PREV
+							home = PREV
+							troops = {
+								light_cavalry = { 1500 1500 }
+								horse_archers = { 950 950 }
+								knights = { 550 550 }
+							}
+							attrition = 1.0
+							disband_on_peace = yes
+						}
+					}
+				}
+			}			
+			#ROOT = {
+			#	add_character_modifier = {
+			#		modifier = tiny_realm_exhaustion
+			#		years = 3
+			#	}
+			#}
+			hidden_tooltip = {
+				add_character_modifier = {
+					name = assassins_raise_troops_cooldown
+					hidden = yes
+					years = 6
+				}
+			}
+			sound_effect = pagan_warhorn
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+>>>>>>> Stashed changes
 	raise_chinese_regiment_gov = {
 		only_playable = yes
 		is_high_prio = yes

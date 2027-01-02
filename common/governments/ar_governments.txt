@@ -30,17 +30,16 @@ feudal_governments = {
 					religion = norse_pagan_reformed
 					has_religion_features = no # Old saves, and campaigns without HF, need the Fylkirate to continue working
 				}
-				religion = paulician
 			}
 			NOT = { religion_group = muslim }
 			NOT = { is_government_potential = roman_imperial_government }
 			NOT = { is_government_potential = order_government }
 			AND = {
 				culture = greek
-				OR = {
-					religion_group = christian
-					religion = hellenic_pagan
-				}
+				#OR = {
+				#	religion_group = christian
+				#	religion = hellenic_pagan
+				#}
 				higher_tier_than = BARON
 			}
 			NAND = { 
@@ -145,17 +144,17 @@ feudal_governments = {
 		free_retract_vassalage = yes
 		
 		unit_modifier = {
-			castle_vassal_min_levy = 0.2
-			castle_vassal_max_levy = 0.2
-			levy_size = -0.05
+			castle_vassal_min_levy = 0.3
+			castle_vassal_max_levy = 0.3
+			levy_size = -0.15
 			demesne_size = -2
 		}
 		
 		character_modifier = {
-			castle_vassal_min_levy = 0.2
-			castle_vassal_max_levy = 0.2
+			castle_vassal_min_levy = 0.3
+			castle_vassal_max_levy = 0.3
 			global_tax_modifier = 0.05
-			levy_size = -0.05
+			levy_size = -0.15
 			demesne_size = -2
 		}		
 		## Modifiers

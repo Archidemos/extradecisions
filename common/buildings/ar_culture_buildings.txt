@@ -189,6 +189,7 @@ castle = {
 		heavy_infantry_morale = 0.1
 		knights_morale = 0.1
 		ai_creation_factor = 101
+		add_number_to_name = no
 
 		extra_tech_building_start = 0.8
 	}
@@ -227,6 +228,7 @@ castle = {
 		heavy_infantry_morale = 0.15
 		knights_morale = 0.15
 		ai_creation_factor = 100
+		add_number_to_name = no
 		
 		extra_tech_building_start = 0.8
 	}
@@ -266,6 +268,7 @@ castle = {
 		heavy_infantry_morale = 0.2
 		knights_morale = 0.2
 		ai_creation_factor = 99
+		add_number_to_name = no
 		
 		extra_tech_building_start = 0.8
 	}
@@ -306,6 +309,130 @@ castle = {
 		heavy_infantry_morale = 0.25
 		light_infantry_morale = 0.25
 		ai_creation_factor = 98
+		add_number_to_name = no
+		
+		extra_tech_building_start = 0.8
+	}
+
+	ca_culture_iranian_1 = {
+		desc = ca_culture_iranian_1_desc
+		potential = {
+			OR = {
+				culture_group = iranian
+				has_building = ca_culture_iranian_1
+			}
+		}
+		is_active_trigger = {
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		trigger = { 
+			TECH_CASTLE_CONSTRUCTION = 1
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		prerequisites = { ca_wall_2 }
+		gold_cost = 200
+		build_time = 730
+		tax_income = 0.5
+		disease_defence = 0.05
+		ai_creation_factor = 101
+		add_number_to_name = no
+
+		extra_tech_building_start = 0.8
+	}
+	ca_culture_iranian_2 = {
+		desc = ca_culture_iranian_1_desc
+		potential = {
+			OR = {
+				culture_group = iranian
+				has_building = ca_culture_iranian_1
+				has_building = ca_culture_iranian_2
+			}
+		}
+		is_active_trigger = {
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		trigger = { 
+			TECH_CASTLE_CONSTRUCTION = 2
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		upgrades_from = ca_culture_iranian_1
+		gold_cost = 300
+		build_time = 1095
+		tax_income = 1.0
+		disease_defence = 0.1
+		ai_creation_factor = 100
+		add_number_to_name = no
+		
+		extra_tech_building_start = 0.8
+	}
+	ca_culture_iranian_3 = {
+		desc = ca_culture_iranian_1_desc
+		potential = {
+			OR = {
+				culture_group = iranian
+				has_building = ca_culture_iranian_1
+				has_building = ca_culture_iranian_2
+				has_building = ca_culture_iranian_3
+			}
+		}
+		is_active_trigger = {
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		trigger = { 
+			TECH_CASTLE_CONSTRUCTION = 4
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		upgrades_from = ca_culture_iranian_2
+		gold_cost = 400
+		build_time = 2190
+		tax_income = 1.5
+		disease_defence = 0.15
+		ai_creation_factor = 99
+		add_number_to_name = no
+		
+		extra_tech_building_start = 0.8
+	}
+	ca_culture_iranian_4 = {
+		desc = ca_culture_iranian_1_desc
+		potential = {
+			OR = {
+				culture_group = iranian
+				has_building = ca_culture_iranian_1
+				has_building = ca_culture_iranian_2
+				has_building = ca_culture_iranian_3
+				has_building = ca_culture_iranian_4
+			}
+		}
+		is_active_trigger = {
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		trigger = { 
+			TECH_CASTLE_CONSTRUCTION = 5
+			ROOT = {
+				culture_group = iranian
+			}
+		}
+		upgrades_from = ca_culture_iranian_3
+		gold_cost = 500
+		build_time = 2190
+		tax_income = 2.0
+		disease_defence = 0.2
+		ai_creation_factor = 98
+		add_number_to_name = no
 		
 		extra_tech_building_start = 0.8
 	}

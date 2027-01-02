@@ -1,0 +1,1734 @@
+namespace = ARJD
+
+narrative_event = { # NEWS: visible event for player (shatter realm invasion)
+    id = ARJD.1
+	has_dlc = "Jade Dragon"
+    title = NEWS_FROM_CHINA
+	picture = GFX_evt_china_expansionist
+    portrait = offmap_china
+	window = EventWindowOffmap
+	background = GFX_event_window_news_from_china
+	desc = EVTDESC_ARJD_1
+
+	has_dlc = "Jade Dragon"
+
+    is_triggered_only = yes
+
+    option = {
+        name = {
+        	text = EVTOPTA_JD_10102_A_brave
+        	trigger = {
+				trait = brave
+        	}
+        }
+        name = {
+        	text = EVTOPTA_JD_10102_A_craven
+        	trigger = {
+				trait = craven
+        	}
+        }
+        name = {
+        	text = EVTOPTA_JD_10102_A_pious
+        	trigger = {
+				is_pious_trigger = yes
+        	}
+        }
+        name = {
+        	text = EVTOPTA_JD_10102_A_neutral
+        	trigger = {
+				NOT = { trait = craven }
+				NOT = { trait = brave }
+				NOT = { is_pious_trigger = yes }
+        	}
+        }
+        trigger = {
+         	event_target:chinese_invasion_target = { character = ROOT }
+        }
+		event_target:chinese_invasion_target = {
+			show_portrait = yes
+		}
+		event_target:chinese_invasion_instigator = {
+			show_portrait = yes
+		}
+    }
+
+    option = {
+        name = {
+        	text = EVTOPTA_JD_10102_B_same_religion #May [HighGod] protect them
+        	trigger = {	event_target:chinese_invasion_target = { religion_group = ROOT } }
+        }
+        name = {
+        	text = EVTOPTA_JD_10102_B_other_religion #May their gods protect them
+        	trigger = {	NOT = { event_target:chinese_invasion_target = { religion_group = ROOT } } }
+        }
+        trigger = {
+         	NOR = {
+				event_target:chinese_invasion_target = { character = ROOT }
+				event_target:chinese_invasion_instigator = { character = ROOT }
+			}
+        }
+		event_target:chinese_invasion_target = {
+			show_portrait = yes
+		}
+		event_target:chinese_invasion_instigator = {
+			show_portrait = yes
+		}
+    }
+	
+	option = {
+        name = {
+        	text = EVTOPTC_JD_3022 # Just as planned
+        }
+        trigger = {
+         	event_target:chinese_invasion_instigator = { character = ROOT }
+        }
+		event_target:chinese_invasion_target = {
+			show_portrait = yes
+		}
+		event_target:chinese_invasion_instigator = {
+			show_portrait = yes
+		}
+    }
+}
+
+narrative_event = { # NEWS: visible event for player (shatter realm invasion)
+    id = ARJD.2
+	has_dlc = "Jade Dragon"
+    title = NEWS_FROM_CHINA
+	picture = GFX_evt_china_treasure_voyage
+    portrait = offmap_china
+	window = EventWindowOffmap
+	background = GFX_event_window_news_from_china
+	desc = EVTDESC_ARJD_2
+
+	has_dlc = "Jade Dragon"
+
+    is_triggered_only = yes
+
+	option = {
+        name = {
+        	text = "We are thankfull for these gifts"
+        }
+        trigger = {
+         	event_target:chinese_voyage_instigator = { character = ROOT }
+        }
+		event_target:chinese_voyage_instigator = {
+			show_portrait = yes
+		}
+    }
+	
+	option = {
+        name = {
+        	text = "A Treasure Voyage..?"
+        }
+        trigger = {
+         	NOT = { event_target:chinese_voyage_instigator = { character = ROOT } }
+        }
+		event_target:chinese_voyage_instigator = {
+			show_portrait = yes
+		}
+    }
+}
+
+narrative_event = {
+	id = ARJD.3
+	title = "The Invasion of Mongolia"
+	desc = "As we have prepared our campagin towards the Far Steppes, we are now ready to fight the incomming Mongolian hordes after we have declared war on them. However it seems that they are taking the initiative instead and quite the force is moving towards us."
+	
+	picture = "GFX_evt_mongols"
+	border = GFX_event_narrative_frame_war
+	sound = ar_crusade_shout
+
+    is_triggered_only = yes
+	
+	option = {
+		name = "To arms!"
+		create_character = {
+			name="Jamukha"
+			culture = mongol
+			religion = tengri_pagan
+			age = 28
+			dynasty = random
+			add_trait = adventurer
+			random_traits = yes
+			attributes = {
+				martial=9
+				diplomacy=8
+				intrigue=5
+				stewardship=7
+			}
+		}
+
+		new_character = {
+			save_event_target_as = mongol_defender
+			wealth = 1000
+			prestige = 500
+			piety = 500
+			remove_trait = slow
+			remove_trait = imbecile
+			remove_trait = weak
+			remove_trait = feeble
+			
+			create_title = {
+				name = "MONGOL_DEFENDER_MISSION_ARMY"
+				tier = KING
+				landless = yes
+				temporary = yes
+				rebel = yes
+				culture = ROOT
+				holder = THIS
+				nomad = yes
+			}
+			while = {
+				count = 7
+				spawn_unit = {
+					province = 1574
+					troops =
+					troops = {
+						light_cavalry = { 500 500 }
+						light_infantry = { 1500 1500 }
+						knights = { 750 750 }
+					}
+				}
+			}
+			set_government_type = nomadic_government
+			character_event = { id = 60509 } # Spawn courtiers
+		}
+		
+		event_target:mongol_defender = {
+			unsafe_war = {
+				casus_belli = scripted_invasion_mongolia
+				target = ROOT
+			}
+		}
+		
+		any_playable_ruler = {
+			limit = { ai = no }
+			if = {
+				limit = {
+					OR = {
+						has_power_omen_modifier_trigger = yes
+						has_battle_omen_modifier_trigger = yes
+					}
+				}
+				set_character_flag = negative_event_flag # For the scrying outcome calculation...
+			}
+		}
+	}
+}
+
+narrative_event = { # NEWS: visible event for player (shatter realm invasion)
+    id = ARJD.4
+	has_dlc = "Jade Dragon"
+    title = NEWS_FROM_CHINA
+	picture = GFX_evt_mongols
+    portrait = ROOT
+	window = EventWindowOffmap
+	background = GFX_event_window_news_from_china
+	desc = EVTDESC_ARJD_4
+
+	has_dlc = "Jade Dragon"
+
+    is_triggered_only = yes
+
+	option = {
+        name = {
+        	text = "Gone with these barbarians!"
+        }
+        trigger = {
+         	event_target:conquerer_mongolia = { character = ROOT }
+        }
+		event_target:conquerer_mongolia = {
+			show_portrait = yes
+		}
+    }
+	
+	option = {
+        name = {
+        	text = "Mongolia..?"
+        }
+        trigger = {
+         	NOT = { event_target:conquerer_mongolia = { character = ROOT } }
+        }
+		event_target:conquerer_mongolia = {
+			show_portrait = yes
+		}
+    }
+}
+
+
+narrative_event = {
+	id = ARJD.5
+	title = "The Chinese Civil War"
+	desc = "Turmoil has struck China and we have pledged our support for the Dragon Throne. As we are marching our forces to China, we are met with the revolting peasants that are ready to fight us. We shall meet them on the battlefield and hopefully save China from disaster."
+	
+	picture = "GFX_evt_china_civil_war"
+	border = GFX_event_narrative_frame_war
+	sound = ar_crusade_shout
+
+    is_triggered_only = yes
+	
+	option = {
+		name = "To arms!"
+		create_character = {
+			culture = han
+			religion = taoist
+			age = 32
+			dynasty = random
+			add_trait = peasant_leader
+			random_traits = yes
+			attributes = {
+				martial=9
+				diplomacy=8
+				intrigue=5
+				stewardship=7
+			}
+		}
+
+		new_character = {
+			save_event_target_as = china_rebel_leader
+			wealth = 1000
+			prestige = 500
+			piety = 500
+			remove_trait = slow
+			remove_trait = imbecile
+			remove_trait = weak
+			remove_trait = feeble
+			
+			create_title = {
+				name = "CHINA_REBEL_ARMY"
+				adventurer = yes
+				tier = KING
+				landless = yes
+				culture = ROOT
+				holder = THIS
+				temporary = yes
+			}
+			while = {
+				count = 15
+				spawn_unit = {
+					province = 1570
+					troops =
+					troops = {
+						light_infantry = { 2500 2500 }
+						light_cavalry = { 1500 1500 }
+						archers = { 1000 1000 }
+					}
+				}
+			}
+		}
+		
+		event_target:china_rebel_leader = {
+			unsafe_war = {
+				casus_belli = china_rebel_war
+				target = ROOT
+			}
+		}
+		
+		any_playable_ruler = {
+			limit = { ai = no }
+			if = {
+				limit = {
+					OR = {
+						has_power_omen_modifier_trigger = yes
+						has_battle_omen_modifier_trigger = yes
+					}
+				}
+				set_character_flag = negative_event_flag # For the scrying outcome calculation...
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = ARJD.6
+	title = "The Chinese Civil War"
+	desc = "Turmoil has struck China and we have pledged our support for the Dragon Throne. As we are marching our forces to China, we are met with the enemy Mongol horde that are ready to fight us. We shall meet them on the battlefield and hopefully save China from disaster."
+	
+	picture = "GFX_evt_china_civil_war"
+	border = GFX_event_narrative_frame_war
+	sound = ar_crusade_shout
+
+    is_triggered_only = yes
+	
+	option = {
+		name = "To arms!"
+		create_character = {
+			culture = mongol
+			religion = tengri_pagan
+			age = 35
+			dynasty = random
+			add_trait = adventurer
+			random_traits = yes
+			attributes = {
+				martial=9
+				diplomacy=8
+				intrigue=5
+				stewardship=7
+			}
+		}
+
+		new_character = {
+			save_event_target_as = china_rebel_leader
+			wealth = 1000
+			prestige = 500
+			piety = 500
+			remove_trait = slow
+			remove_trait = imbecile
+			remove_trait = weak
+			remove_trait = feeble
+			
+			create_title = {
+				name = "MONGOL_ATTACKER_CHINA_WAR"
+				tier = KING
+				landless = yes
+				temporary = yes
+				rebel = yes
+				culture = ROOT
+				holder = THIS
+				nomad = yes
+			}
+			while = {
+				count = 15
+				spawn_unit = {
+					province = 1570
+					troops =
+					troops = {
+						light_cavalry = { 2500 2500 }
+						horse_archers = { 1500 1500 }
+						knights = { 1000 1000 }
+					}
+				}
+			}
+			set_government_type = nomadic_government
+		}
+		
+		event_target:china_rebel_leader = {
+			unsafe_war = {
+				casus_belli = china_rebel_war
+				target = ROOT
+			}
+		}
+		
+		any_playable_ruler = {
+			limit = { ai = no }
+			if = {
+				limit = {
+					OR = {
+						has_power_omen_modifier_trigger = yes
+						has_battle_omen_modifier_trigger = yes
+					}
+				}
+				set_character_flag = negative_event_flag # For the scrying outcome calculation...
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = ARJD.7
+	title = "The Chinese Civil War"
+	desc = "Turmoil has struck China and we have pledged our support for the Dragon Throne. As we are marching our forces to China, we are met with the enemy Jurchen horde that are ready to fight us. We shall meet them on the battlefield and hopefully save China from disaster."
+	
+	picture = "GFX_evt_china_civil_war"
+	border = GFX_event_narrative_frame_war
+	sound = ar_crusade_shout
+
+    is_triggered_only = yes
+	
+	option = {
+		name = "To arms!"
+		create_character = {
+			culture = jurchen
+			religion = tengri_pagan
+			age = 30
+			dynasty = random
+			add_trait = adventurer
+			random_traits = yes
+			attributes = {
+				martial=9
+				diplomacy=8
+				intrigue=5
+				stewardship=7
+			}
+		}
+
+		new_character = {
+			save_event_target_as = china_rebel_leader
+			wealth = 1000
+			prestige = 500
+			piety = 500
+			remove_trait = slow
+			remove_trait = imbecile
+			remove_trait = weak
+			remove_trait = feeble
+			
+			create_title = {
+				name = "JURCHEN_ATTACKER_CHINA_WAR"
+				tier = KING
+				landless = yes
+				temporary = yes
+				rebel = yes
+				culture = ROOT
+				holder = THIS
+				nomad = yes
+			}
+			while = {
+				count = 15
+				spawn_unit = {
+					province = 1570
+					troops =
+					troops = {
+						light_cavalry = { 2500 2500 }
+						horse_archers = { 1500 1500 }
+						knights = { 1000 1000 }
+					}
+				}
+			}
+			set_government_type = nomadic_government
+		}
+		
+		event_target:china_rebel_leader = {
+			unsafe_war = {
+				casus_belli = china_rebel_war
+				target = ROOT
+			}
+		}
+		
+		any_playable_ruler = {
+			limit = { ai = no }
+			if = {
+				limit = {
+					OR = {
+						has_power_omen_modifier_trigger = yes
+						has_battle_omen_modifier_trigger = yes
+					}
+				}
+				set_character_flag = negative_event_flag # For the scrying outcome calculation...
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = ARJD.8
+	title = "The Relief Expedition"
+	desc = "Famine has struck China and disease is spreading everywhere, people are perishing, the economy is faltering and the army is busy holding control. To buy some favors with the Dragon Throne, we are willing to send a Relief Expedition. However, we have to be carefull about how much we can help."
+	
+	picture = "GFX_evt_china_famine"
+	border = GFX_event_narrative_frame_religion
+
+    is_triggered_only = yes
+	
+	option = {
+		name = "We will put an end to this Famine"
+		hidden_effect = { offmap_china = { governor = { character_event = { id = JD.3010 } } } }
+		wealth = -1500
+		custom_tooltip = {
+			text = "China will be stabilized"
+			offmap_china = {
+				set_status = china_stable
+			}
+		}
+		ROOT = {
+			if = {
+				limit = {
+					liked_by_offmap = {
+						type = offmap_china
+					}
+					NOT = {
+						disliked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 950
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = likes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					disliked_by_offmap = {
+						type = offmap_china
+					}
+					NOT = {
+						liked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 450
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = dislikes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					liked_by_offmap = {
+						type = offmap_china
+					}
+					disliked_by_offmap = {
+						type = offmap_china
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 700
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = likes_but_dislikes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOR = {
+						liked_by_offmap = {
+							type = offmap_china
+						}
+						disliked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 700
+				}
+			}
+		}
+	}
+	option = {
+		name = "Send a normal Relief Expedition"
+		hidden_effect = { offmap_china = { governor = { character_event = { id = JD.3010 } } } }
+		random = {
+			chance = 40 
+			custom_tooltip = {
+				text = "China will be stabilized"
+				offmap_china = {
+					set_status = china_stable
+				}
+			}
+		}
+		ROOT = {
+			if = {
+				limit = {
+					liked_by_offmap = {
+						type = offmap_china
+					}
+					NOT = {
+						disliked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 750
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = likes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					disliked_by_offmap = {
+						type = offmap_china
+					}
+					NOT = {
+						liked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 250
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = dislikes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					liked_by_offmap = {
+						type = offmap_china
+					}
+					disliked_by_offmap = {
+						type = offmap_china
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 500
+				}
+				e_china_west_governor = {
+					show_scope_change = no
+					offmap_power = {
+						show_scope_change = no
+						custom_tooltip = { text = likes_but_dislikes_tt }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOR = {
+						liked_by_offmap = {
+							type = offmap_china
+						}
+						disliked_by_offmap = {
+							type = offmap_china
+						}
+					}
+				}
+				add_offmap_currency = {
+					offmap = offmap_china
+					value = 500
+				}
+			}
+		}
+	}
+}
+
+##Treasure Fleet event line
+character_event = {
+	id = ARJD.98
+	desc = "Yet another journey to visit China will commence, i will take my farewells to my close ones yet again and prepare yet another caravan for departure."
+	picture = GFX_evt_china_open
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Let us travel to China"
+		add_trait = travelling
+		character_event = { id = ARJD.99 days = 30 }
+	}
+}
+
+character_event = {
+	id = ARJD.99
+	desc = "Our company has yet again reached China. The Middle Kingdom in all its magnificence lay before us with so much to experience."
+	picture = GFX_evt_china_open
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Let us visit the Dragon Throne"
+		character_event = { id = ARJD.100 days = 10 }
+	}
+}
+
+character_event = {
+	id = ARJD.100
+	desc = "As of we have visits the Dragon Throne many times offered many tributes, the Emperor of China figured to perhaps send a Treasure Voyage towards your domain to show greatfullness to our relations and our loyalty."
+	picture = GFX_evt_chinese_emissary
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We warmly welcome this Treasure Voyage"
+		character_event = { id = ARJD.101 days = 10 }
+	}
+}
+
+character_event = {
+	id = ARJD.101
+	desc = "While you are recieved in China by the Dragon Throne. You talk about specific things to perhaps give the Emperor of China a clue about what you could appreciate in this Voyage."
+	picture = GFX_evt_chinese_emissary
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We talk of our need of soldiers.."
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				pikemen = { 500 500 }
+				archers = { 750 750 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				knights = { 150 150 }
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				pikemen = { 500 500 }
+				archers = { 750 750 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				knights = { 150 150 }
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				pikemen = { 500 500 }
+				archers = { 750 750 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				knights = { 150 150 }
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				pikemen = { 500 500 }
+				archers = { 750 750 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				knights = { 150 150 }
+			}
+		}
+		character_event = { id = ARJD.102 days = 10 }
+	}
+	option = {
+		name = "Valuabe gifts would be very appreciated.."
+		wealth = 3500
+		character_event = { id = ARJD.102 days = 10 }
+	}
+	option = {
+		name = "We would humbly recieve any of your own court.."
+		custom_tooltip = {
+			text = "a few of China's best specialists will join your court."
+			hidden_tooltip = {
+				ROOT = {
+					#Chinese doctor
+					random_list = {
+						50 = { #Female
+							modifier = {
+								NOT = {
+									has_game_rule = {
+										name = gender
+										value = all
+									}
+								}
+								factor = 0.05
+							}
+							create_character = {
+								age = 35
+								dynasty = actually_culture
+								religion = taoist
+								culture = han
+								female = yes
+								health = 6
+								random_traits = no
+								attributes = {
+									martial = 2
+									diplomacy = 5
+									stewardship = 3
+									intrigue = 3
+									learning = 6
+								}
+							}
+						}
+						50 = { #Male
+							create_character = {
+								age = 35
+								dynasty = actually_culture
+								religion = taoist
+								culture = han
+								female = no
+								health = 6
+								random_traits = no
+								attributes = {
+									martial = 2
+									diplomacy = 5
+									stewardship = 3
+									intrigue = 3
+									learning = 6
+								}
+							}
+						}
+					}
+					new_character = {
+						#Education & other basic stuff
+						save_event_target_as = chinese_doctor
+						set_character_flag = ai_flag_refuse_concubinage
+						set_character_flag = ai_flag_refuse_marriage
+						set_character_flag = originated_from_chinese_court
+						reverse_opinion = { 
+							who = PREV
+							modifier = opinion_my_chinese_pet
+							years = 100
+						}
+						set_character_flag = chinese_courtier_original_court_@PREV
+						set_character_flag = no_court_invites
+						set_character_flag = is_chinese_physician
+						random_list = {
+							50 = { add_trait = scholarly_theologian }
+							25 = { add_trait = mastermind_theologian }
+						}
+						add_trait = physician
+						random_list = {
+							20 = { } #Nothing
+							30 = { add_trait = erudite }
+							30 = { add_trait = shrewd }
+							15 = { add_trait = quick }
+							5 = { add_trait = genius }
+						}
+						random_list = {
+							80 = { } #Nothing
+							2 = { add_trait = clubfooted }
+							2 = { add_trait = harelip }
+							2 = { add_trait = hunchback }
+							4 = { add_trait = lisp }
+							4 = { add_trait = stutter }
+							2 = { add_trait = ugly }
+							2 = { add_trait = dwarf }
+							2 = { add_trait = weak }
+						}
+						random_list = {
+							50 = { } #Nothing
+							25 = { add_trait = patient }
+							25 = { add_trait = diligent }
+						}
+						random = {
+							chance = 10
+							add_trait = homosexual
+						}
+						opinion = {
+							who = PREV
+							modifier = opinion_servant
+							months = 1200
+						}
+		
+						#Add archetype 
+						random_list = {
+							20 = { #Combat medic
+								set_character_flag = archetype_decisive
+								random_list = {
+									50 = { add_trait = duelist }
+									50 = { add_trait = scholar }
+								}
+								add_scarred_tiered_effect = yes
+								add_trait = robust
+								random_list = {
+									60 = { } #Nothing
+									20 = { 
+										trigger = { has_dlc = Reapers }
+										add_trait = one_legged 
+									}
+									20 = { 
+										trigger = { has_dlc = Reapers }
+										add_trait = one_eyed 
+									}
+								}
+								add_trait = brave
+								random_list = {
+									30 = { } #Nothing
+									50 = { add_trait = cynical }
+									10 = {
+										add_trait = cynical
+										add_trait = depressed
+									}
+									10 = {
+										add_trait = cynical
+										add_trait = depressed
+										add_trait = drunkard
+									}
+								}
+								random_list = {
+									50 = { } #Nothing
+									20 = { add_trait = kind }
+									30 = { add_trait = honest }
+								}
+								remove_trait = dwarf
+								remove_trait = weak
+							}
+							#Dr Jerk
+							15 = { 
+								set_character_flag = archetype_decisive
+								add_trait = scholar
+								add_trait = wroth
+								remove_trait = patient
+								random_list = {
+									30 = { add_trait = proud }
+									30 = { add_trait = envious }
+									40 = { } #Nothing
+								}
+								add_trait = honest
+								add_trait = cynical
+								random = {
+									chance = 30
+									add_trait = drunkard
+								}
+								random_list = {
+									60 = { }
+									20 = { 
+										add_trait = clubfooted
+										set_name = Wu #House
+									}
+									20 = {
+										trigger = { has_dlc = Reapers }
+										add_trait = one_legged
+										set_name = Wu #House
+									}
+								}
+							}
+							10 = { #Mad genius 
+								set_character_flag = archetype_sociable
+								random_list = {
+									50 = { add_trait = impaler }
+									50 = { add_trait = mystic }
+								}
+								random_list = {
+									33 = { add_trait = drunkard } 
+									33 = { add_trait = lunatic }
+									33 = { add_trait = possessed }
+								}
+								add_trait = genius
+								remove_trait = quick
+								remove_trait = shrewd
+								add_trait = paranoid
+								random_list = {
+									25 = { add_trait = gluttonous } 
+									25 = { add_trait = wroth }
+									25 = { add_trait = proud }
+									25 = { add_trait = greedy }
+								}   
+							}
+							20 = { #Herbalist
+								set_character_flag = archetype_supportive
+								add_trait = gardener
+								add_trait = diligent
+								add_trait = humble
+								random_list = {
+									33 = { add_trait = content } 
+									33 = { add_trait = shy }
+									33 = { add_trait = poet }
+								}
+								random = {
+									chance = 50
+									add_trait = robust
+								}
+								remove_trait = weak
+							}
+							20 = { #Health nut
+								set_character_flag = archetype_conservative
+								add_trait = mystic
+								add_trait = celibate
+								add_trait = chaste
+								add_trait = temperate
+								random_list = {
+									50 = { add_trait = craven } 
+									25 = { add_trait = shy }
+									25 = { add_trait = content }
+								}
+								set_focus = focus_scholarship
+							}
+							20 = { #Compassionate doctor
+								set_character_flag = archetype_supportive
+								random_list = {
+									50 = { add_trait = socializer }
+									50 = { add_trait = scholar }
+								}
+								add_trait = kind
+								add_trait = patient
+								random_list = {
+									25 = { add_trait = content } 
+									25 = { add_trait = humble }
+									25 = { add_trait = trusting }
+									25 = { add_trait = charitable }
+								}
+								set_focus = focus_family
+							}
+							15 = { #McDreamy
+								set_character_flag = archetype_sociable
+								if = {
+									limit = { is_female = yes }
+									add_trait = seductress
+								}
+								if = {
+									limit = { is_female = no }
+									add_trait = seducer
+								}
+								random_list = {
+									50 = { } #Nothing
+									25 = { add_trait = poet }
+									25 = { add_trait = falconer }
+								}
+								random_list = {
+									30 = { add_trait = fair }
+									50 = { add_trait = strong }
+								}
+								add_trait = lustful
+								random_list = {
+									35 = { add_trait = ambitious }
+									35 = { add_trait = gregarious }
+									30 = { } #Nothing
+								}
+								set_focus = focus_seduction
+								remove_trait = clubfooted
+								remove_trait = harelip
+								remove_trait =  hunchback 
+								remove_trait = lisp
+								remove_trait = stutter
+								remove_trait = ugly
+								remove_trait = dwarf
+								remove_trait = giant
+								remove_trait = weak
+							}
+						}
+						if = {
+							limit = {
+								offmap_china = {
+									has_status = china_golden_age
+								}
+							}
+							change_learning = 5
+						}
+					}
+					
+					#Siege Engineer
+					create_random_soldier = {
+						age = 55
+						dynasty = actually_culture
+						religion = taoist
+						culture = han
+						female = no
+						random_traits = yes
+						attributes = {
+							diplomacy = 2
+							learning = 2
+							stewardship = 2
+							intrigue = 2
+							martial = 16
+						}
+					}
+					new_character = {
+						save_event_target_as = chinese_siege_engineer_1
+						set_character_flag = ai_flag_refuse_concubinage
+						set_character_flag = ai_flag_refuse_marriage
+						set_character_flag = originated_from_chinese_court
+						reverse_opinion = { 
+							who = PREV
+							modifier = opinion_my_chinese_pet
+							years = 100
+						}
+						set_character_flag = chinese_courtier_original_court_@PREV
+						set_character_flag = no_court_invites
+						set_character_flag = taught_chinese_strategy
+						set_character_flag = is_chinese_siege_engineer
+						
+						remove_trait = weak
+						remove_trait = slow
+						remove_trait = imbecile
+						remove_trait = dull
+						
+						remove_trait = craven
+						remove_trait = mystic
+						remove_trait = socializer
+						remove_trait = gamer
+						remove_trait = hedonist
+						remove_trait = duelist
+						remove_trait = hunter
+						remove_trait = strategist
+						remove_trait = administrator
+						remove_trait = architect
+						remove_trait = gardener
+						remove_trait = schemer
+						remove_trait = impaler
+						remove_trait = seducer
+						remove_trait = seductress
+						remove_trait = theologian
+						remove_trait = scholar
+						
+						add_trait = sapper
+						
+						if = {
+							limit = {
+								offmap_china = {
+									has_status = china_golden_age
+								}
+							}
+							change_martial = 5
+						}
+						
+						random_list = { # Flavor Randomization
+							15 = {
+								change_martial = 2
+							}
+							10 = {
+								add_trait = robust
+							}
+							10 = {
+								add_trait = duelist
+							}
+							10 = {
+								add_trait = architect
+							}
+							5 = {
+								add_trait = strategist
+							}
+							5 = {
+								change_martial = 4
+							}
+							5 = {
+								if = {
+									limit = {
+										has_dlc = "Reapers"
+									}
+									add_trait = one_eyed
+								}
+							}
+							5 = { 
+								add_trait = shrewd
+							}
+						}
+						opinion = {
+							who = PREV
+							modifier = opinion_servant
+							months = 1200
+						}
+					}
+					create_random_soldier = {
+						age = 35
+						dynasty = actually_culture
+						religion = taoist
+						culture = han
+						female = no
+						random_traits = yes
+						attributes = {
+							diplomacy = 2
+							learning = 2
+							stewardship = 2
+							intrigue = 2
+							martial = 8
+						}
+					}
+					new_character = {
+						save_event_target_as = chinese_siege_engineer_2
+						set_character_flag = ai_flag_refuse_concubinage
+						set_character_flag = ai_flag_refuse_marriage
+						set_character_flag = originated_from_chinese_court
+						reverse_opinion = { 
+							who = PREV
+							modifier = opinion_my_chinese_pet
+							years = 100
+						}
+						set_character_flag = chinese_courtier_original_court_@PREV
+						set_character_flag = no_court_invites
+						set_character_flag = taught_chinese_strategy
+						set_character_flag = is_chinese_siege_engineer
+						
+						remove_trait = weak
+						remove_trait = slow
+						remove_trait = imbecile
+						remove_trait = dull
+						
+						remove_trait = craven
+						remove_trait = mystic
+						remove_trait = socializer
+						remove_trait = gamer
+						remove_trait = hedonist
+						remove_trait = duelist
+						remove_trait = hunter
+						remove_trait = strategist
+						remove_trait = administrator
+						remove_trait = architect
+						remove_trait = gardener
+						remove_trait = schemer
+						remove_trait = impaler
+						remove_trait = seducer
+						remove_trait = seductress
+						remove_trait = theologian
+						remove_trait = scholar
+						
+						add_trait = sapper
+						
+						if = {
+							limit = {
+								offmap_china = {
+									has_status = china_golden_age
+								}
+							}
+							change_martial = 5
+						}
+						
+						random_list = { # Flavor Randomization
+							15 = {
+								change_martial = 2
+							}
+							10 = {
+								add_trait = robust
+							}
+							10 = {
+								add_trait = duelist
+							}
+							10 = {
+								add_trait = architect
+							}
+							5 = {
+								add_trait = strategist
+							}
+							5 = {
+								change_martial = 4
+							}
+							5 = {
+								if = {
+									limit = {
+										has_dlc = "Reapers"
+									}
+									add_trait = one_eyed
+								}
+							}
+							5 = { 
+								add_trait = shrewd
+							}
+						}
+						opinion = {
+							who = PREV
+							modifier = opinion_servant
+							months = 1200
+						}
+					}
+				}
+			}
+		}
+		character_event = { id = ARJD.102 days = 10 }
+	}
+	option = {
+		name = "I appreciate whatever you give me.."
+		prestige = 2500
+		piety = 1000
+		add_offmap_currency = { offmap = offmap_china value = 250 }
+		character_event = { id = ARJD.102 days = 10 }
+	}
+}
+
+character_event = {
+	id = ARJD.102
+	desc = "After a joyfull and respectfull talk between me and the Emperor of China, he wished me farewell and promised to send the Treasure Voyage towards us, just in time while i return back home."
+	picture = GFX_evt_china_treasure_voyage
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Farewell my friend."
+		remove_trait = travelling
+		hidden_effect = {
+			#Send news of invasion to interested player parties...
+			any_player = {
+				limit = {
+					has_offmap_news_enabled = offmap_china
+					is_within_diplo_range = ROOT
+				}
+				narrative_event = { id = ARJD.2 days = 1 }
+			}
+		}
+	}
+}
+
+##Japan event line
+narrative_event = {
+	id = ARJD.200
+	title = "Exploration beyond Asia"
+	has_dlc = "Jade Dragon"
+	picture = GFX_evt_china_treasure_voyage
+    portrait = offmap_china
+	window = EventWindowOffmap
+	background = GFX_event_window_news_from_china
+	desc = EVTDESC_ARJD_200
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Prepare the fleet"
+		character_event = { id = ARJD.201 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.201
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_treasure_voyage
+	desc = "As requested, the Emperor of China has prepared the exploration fleet to visit the mysterious island. We all boarded the ships ready for departure"
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Into the unknown!"
+		add_trait = travelling
+		character_event = { id = ARJD.202 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.202
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_ship_voyage_hf
+	desc = "We have traveled many days, yet we arent anywhere yet. However, we press on the voyage."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We must be close now!"
+		add_trait = travelling
+		random = {
+			chance = 20
+			add_trait = ambitious
+		}
+		character_event = { id = ARJD.203 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.203
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_ship_voyage_hf
+	desc = "I cannot belive my eyes, but it seems that there is land ahead. Surely this is the island we long to reach.."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We must be close now!"
+		prestige = 250
+		character_event = { id = ARJD.204 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.204
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_ship_voyage_hf
+	desc = "We are really close now, and are about to approach a port. We will dock our fleet here and perhaps take a stroll arround the markets."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "To port!"
+		prestige = 100
+		character_event = { id = ARJD.205 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.205
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_japan_market
+	desc = "While we are walking in the market streets to explore more of this unknown kingdom, we made quite the appearance. When we asked arround where we are, apperently we are in a province called Hakata."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Strange looks.."
+		character_event = { id = ARJD.206 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.206
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_expansionist
+	desc = "Suddenly, it seems like we are surrounded. As i look to our fleet, it is being blockaded by other ships while we hear soldiers march closer towards us."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "What is the meaning of this!"
+		random = {
+			chance = 20
+			add_trait = stressed
+		}
+		character_event = { id = ARJD.207 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.207
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_diplomatic_success
+	desc = "As we calmly wait a seemingly army of soldiers wearing unusual armor has halted us and surrounded us. Their commander comes forwards and explains to us that we have been summoned by their Lord, a Daimiyo they call him.."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Let us meet this lord"
+		character_event = { id = ARJD.208 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.208
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_open
+	desc = "I follow their army with our own guard and convoy towards their Daimiyo. A great opperunity to have a better look arround this massive island.."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Such beautifull nature.."
+		random_list = {
+			50 = { add_trait = diligent }
+			30 = { add_trait = patient }
+			10 = { add_trait = temperate }
+		}
+		character_event = { id = ARJD.209 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.209
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_open
+	desc = "It seems that after some walking, we have arrived to the base of operation of this Daimiyo. It rather looks like an unusual mansion than a palace.."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Interesting.."
+		piety = 150
+		character_event = { id = ARJD.210 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.210
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_japan_daimiyo
+	desc = "While we are recieved by the Daimiyo, it seems like our presence has caused quite the alert within this realm."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We mean no harm!"
+		character_event = { id = ARJD.211 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.211
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_japan_daimiyo
+	desc = "I talk with the Daimiyo for many hours. Apperently after the Conquest of China and bringing over our voyage fleet, we have made quite the threatning appearence. It seems that they figured that we came to invade their island."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "A missunderstanding"
+		character_event = { id = ARJD.212 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.212
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_japan_daimiyo
+	desc = "Tensions drop more and more as we explain the sittuation. The Daimiyo seems releaved and instead invites us to a feast and talk some more."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We accept this invitation"
+		add_trait = travelling
+		character_event = { id = ARJD.213 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.213
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_feast_hf
+	desc = "As we settle in for the time being and hours pass, the time to party begins. We are recieved to their feast. I sit with the Daimiyo and talks some more while the others seem to be enjoying themselfs."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "XXX"
+		random_list = {
+			60 = { add_trait = sympathy_indian }
+			30 = { add_trait = kind }
+			10 = { add_trait = drunkard }
+		}
+		character_event = { id = ARJD.214 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.214
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_feast_hf
+	desc = "We further our conversation with the Daimiyo and the topic of trade comes up. This could be a great oppertunity to perhaps to discuss terms and proposals for perhaps other requests i might have..."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Perhaps our own trade port?"
+		add_character_modifier = {
+			name = deal_japan
+			duration = -1
+		}
+		capital_scope = { add_province_modifier = { name = deal_japan_province years = -1 } }
+		character_event = { id = ARJD.215 days = 3 }
+	}
+	option = {
+		name = "We are thankfull already"
+		prestige = 1000
+		random = {
+			chance = 5
+			add_trait = shrewd
+		}
+		character_event = { id = ARJD.215 days = 3 }
+	}
+	option = {
+		name = "Why dont you come with us!"
+		trigger = { 
+			martial >= 15
+		}
+		tooltip_info = martial
+		character_event = { id = ARJD.215 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.215
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_japan_daimiyo
+	desc = "The feast is coming to a end and so does our time here on this island. The Daimiyo seems to be glad to have recieved us in this turn of events and asks us if we perhaps would like to bring something with us before we head back to China and then towards home."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Perhaps some artifacts.."
+		add_artifact = japan_sword
+		add_artifact = japan_armor
+		character_event = { id = ARJD.216 days = 3 }
+	}
+	option = {
+		name = "We could use some of your exotic goods"
+		wealth = 2500
+		character_event = { id = ARJD.216 days = 3 }
+	}
+	option = {
+		name = "We dont need anything"
+		prestige = 500
+		character_event = { id = ARJD.216 days = 3 }
+	}
+}
+
+character_event = {
+	id = ARJD.216
+	title = "Exploration beyond Asia"
+	picture = GFX_evt_china_treasure_voyage
+	desc = "We are safely escorted back to Hakata and to the port where our voyage is waiting on us. We board our ships and sail right back to China and go on from there..."
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Time to head back.."
+		remove_trait = travelling
+		character_event = { id = ARJD.217 days = 2 }
+	}
+}
+
+narrative_event = {
+	id = ARJD.217
+	title = "Exploration beyond Asia"
+	has_dlc = "Jade Dragon"
+	picture = GFX_evt_china_treasure_voyage
+    portrait = offmap_china
+	window = EventWindowOffmap
+	background = GFX_event_window_news_from_china
+	desc = EVTDESC_ARJD_217
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		trigger = { 
+			culture = han
+		}
+		name = "We already knew this.."
+	}
+	option = {
+		trigger = { 
+			NOT = { culture = han }
+		}
+		name = "A realm at the end of the world.."
+		prestige = 250
+	}
+}

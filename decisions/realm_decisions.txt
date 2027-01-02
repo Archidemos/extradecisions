@@ -368,20 +368,35 @@ decisions = {
 			}
 			prestige = 3000
 			has_landed_title = c_roma
-			completely_controls = d_latium
-			completely_controls = d_venice
-			completely_controls = d_ferrara
-			completely_controls = d_sicily
-			completely_controls = d_genoa
-			completely_controls = d_capua
-			completely_controls = d_apulia
-			completely_controls = d_thrace
-			completely_controls = d_antioch
-			completely_controls = d_jerusalem
-			completely_controls = d_alexandria
-			completely_controls = d_athens
-			completely_controls = d_tunis
-			completely_controls = d_croatia
+			d_latium = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_venice = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_ferrara = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_sicily = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_genoa = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_capua = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_apulia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_thrace = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }			
+			d_antioch = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_jerusalem = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_alexandria = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_athens = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_tunis = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_croatia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+	
+			#completely_controls = d_latium
+			#completely_controls = d_venice
+			#completely_controls = d_ferrara
+			#completely_controls = d_sicily
+			#completely_controls = d_genoa
+			#completely_controls = d_capua
+			#completely_controls = d_apulia
+			#completely_controls = d_thrace
+			#completely_controls = d_antioch
+			#completely_controls = d_jerusalem
+			#completely_controls = d_alexandria
+			#completely_controls = d_athens
+			#completely_controls = d_tunis
+			#completely_controls = d_croatia
 		}
 		effect = {
 			set_global_flag = rome_restored
@@ -835,9 +850,13 @@ decisions = {
 		allow = {
 			war = no
 			OR = {
-				completely_controls = d_transylvania
-				completely_controls = d_ungvar
-				completely_controls = d_nyitra
+				d_transylvania = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				d_ungvar = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				d_nyitra = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+				#completely_controls = d_transylvania
+				#completely_controls = d_ungvar
+				#completely_controls = d_nyitra
 			}
 		}
 		effect = {
@@ -1801,7 +1820,7 @@ decisions = {
 						}
 						OR = {
 							has_landed_title = e_germany
-							e_germany = {	has_holder = no	}
+							e_germany = { has_holder = no }
 							e_germany = { holder_scope = { NOT = { religion_group = christian } } }
 						}
 						OR = {

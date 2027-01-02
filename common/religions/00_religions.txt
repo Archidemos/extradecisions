@@ -100,6 +100,10 @@ christian = {
 		allow_rivermovement = yes
 		religious_clothing_head = 0
 		religious_clothing_priest = 1
+		
+		features = {
+			christian_FEATURES
+		}
 	}
 
 	nicene_christian = {
@@ -114,8 +118,7 @@ christian = {
 		scripture_name = THE_BIBLE
 		priest_title = PRIEST
 
-		use_new_crusade = yes
-		crusade_cb = new_crusade
+		crusade_name = CRUSADE
 
 		high_god_name = GOD_GOD
 
@@ -175,6 +178,7 @@ christian = {
 		allow_rivermovement = yes
 		religious_clothing_head = 2
 		religious_clothing_priest = 2
+		
 	}
 
 	cathar = {
@@ -314,6 +318,10 @@ christian = {
 		allow_rivermovement = yes
 		religious_clothing_head = 0
 		religious_clothing_priest = 1
+		
+		features = {
+			christian_FEATURES
+		}
 	}
 
 	waldensian = {
@@ -627,6 +635,10 @@ christian = {
 		allow_rivermovement = yes
 		religious_clothing_head = 2
 		religious_clothing_priest = 2
+		
+		features = {
+			christian_FEATURES
+		}
 	}
 
 	bogomilist = {
@@ -1458,6 +1470,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES muslim_seccond_FEATURES
+		}
 	}
 
 	zikri = {
@@ -1505,6 +1521,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		#intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	mahdiyya = {
@@ -1553,6 +1573,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	nabawiyya = {
@@ -1599,6 +1623,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 
@@ -1658,6 +1686,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	kharijite = {
@@ -1710,6 +1742,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	haruri = {
@@ -1758,6 +1794,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 
@@ -1820,6 +1860,64 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES muslim_seccond_FEATURES
+		}
+	}
+
+	alevi = {
+		graphical_culture = muslimgfx
+		alternate_start = { has_alternate_start_parameter = { key = religion value = full_random } }
+
+		icon = 4
+		heresy_icon = 9
+
+		color = { 0.0 0.9 0.4 }
+		parent = shiite
+
+		crusade_name = JIHAD
+		scripture_name = THE_KORAN
+		priest_title = PIR
+
+		priests_can_marry = yes
+		psc_marriage = no
+		max_wives = 4
+		matrilineal_marriages = no
+		uses_decadence = yes
+
+		unit_modifier = {
+			retinuesize_perc = 1.0
+		}
+
+		landed_kin_prestige_bonus = yes
+		attacking_same_religion_piety_loss = yes
+		uses_jizya_tax = yes
+		
+		character_modifier = {
+			stewardship = 1
+			learning = 1
+		}
+		aggression = 1.0
+		allow_rivermovement = yes		
+		intermarry = druze
+		intermarry = haruri
+		intermarry = hurufi
+		intermarry = ibadi
+		intermarry = ismaili
+		intermarry = kharijite
+		intermarry = mahdiyya
+		intermarry = nabawiyya
+		intermarry = qarmatian
+		intermarry = shiite
+		intermarry = sunni
+		#intermarry = alevi
+		intermarry = zaydi
+		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	alevi = {
@@ -1920,6 +2018,10 @@ muslim = {
 		#intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	zaydi = {
@@ -1978,6 +2080,10 @@ muslim = {
 		intermarry = waqifi
 		#intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	hurufi = {
@@ -2028,6 +2134,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 
@@ -2097,6 +2207,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES muslim_seccond_FEATURES
+		}
 	}
 
 	druze = {
@@ -2156,6 +2270,10 @@ muslim = {
 		intermarry = waqifi
 		intermarry = zaydi
 		intermarry = zikri
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 
 	qarmatian = {
@@ -2229,6 +2347,10 @@ muslim = {
 		intermarry = zaydi
 		intermarry = zikri
 		intermarry = zoroastrian_group
+		
+		features = {
+			muslim_FEATURES
+		}
 	}
 }
 

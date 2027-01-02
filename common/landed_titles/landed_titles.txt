@@ -52662,42 +52662,42 @@ e_spain = {
                 title_duke_basic_allow = yes
             }
         }
-        d_gandia = {
-            color = { 255 224 94 }
-            color2 = { 255 255 255 }
-            capital = 170
-            dignity = 15
-            allow = {
-                culture_group = iberian
-                religion_group = christian
-                OR = {
-                    has_landed_title = e_spain
-                    has_landed_title = k_aragon
-                }
-                c_denia = {
-                    owner_under_ROOT = yes
-                }
-                title_duke_basic_allow = yes
-            }
-        }
-        d_cardona = {
-            color = { 255 224 94 }
-            color2 = { 255 255 255 }
-            capital = 204
-            dignity = 15
-            allow = {
-                culture_group = iberian
-                religion_group = christian
-                OR = {
-                    has_landed_title = e_spain
-                    has_landed_title = k_aragon
-                }
-                c_barcelona = {
-                    owner_under_ROOT = yes
-                }
-                title_duke_basic_allow = yes
-            }
-        }
+        #d_gandia = {
+        #    color = { 255 224 94 }
+        #    color2 = { 255 255 255 }
+        #    capital = 170
+        #    dignity = 15
+        #    allow = {
+        #        culture_group = iberian
+        #        religion_group = christian
+        #        OR = {
+        #            has_landed_title = e_spain
+        #            has_landed_title = k_aragon
+        #        }
+        #        c_denia = {
+        #            owner_under_ROOT = yes
+        #        }
+        #        title_duke_basic_allow = yes
+        #    }
+        #}
+        #d_cardona = {
+        #    color = { 255 224 94 }
+        #    color2 = { 255 255 255 }
+        #    capital = 204
+        #    dignity = 15
+        #    allow = {
+        #        culture_group = iberian
+        #        religion_group = christian
+        #        OR = {
+        #            has_landed_title = e_spain
+        #            has_landed_title = k_aragon
+        #        }
+        #        c_barcelona = {
+        #            owner_under_ROOT = yes
+        #        }
+        #        title_duke_basic_allow = yes
+        #    }
+        #}
         allow = {
             OR = {
                 AND = {
@@ -59868,26 +59868,6 @@ e_spain = {
             title_king_basic_allow = yes
         }
     }
-    gain_effect = {
-        #if = {
-        #    limit = {
-        #        NOT = {
-        #            has_global_flag = reconquista_finished
-        #        }
-        #    }
-        #    any_playable_ruler = {
-        #        narrative_event = {
-        #            id = HF.49451
-        #        }
-        #    }
-        #    ROOT = {
-        #        narrative_event = {
-        #            id = HF.49451
-        #        }
-        #    }
-        #    set_global_flag = reconquista_finished
-        #}
-    }
     allow = {
         hidden_tooltip = {
             OR = {
@@ -59914,15 +59894,6 @@ e_spain = {
                 always = no
             }
         }
-        #conditional_tooltip = {
-        #    trigger = {
-        #        has_global_flag = active_reconquista
-        #    }
-        #    custom_tooltip = {
-        #        text = active_reconquista_condition_TT
-        #        always = no
-        #    }
-        #}
         title_emperor_basic_allow = yes
     }
 }
@@ -64373,6 +64344,13 @@ e_persia = {
         }
     }
     allow = {
+		trigger_if = {
+			limit = { has_global_flag = persia_conflict_started }
+			custom_tooltip = {
+				text = "Persia has been united and created by a ruler"
+				has_global_flag = persia_created
+			}
+		}
         trigger_if = {
             limit = {
                 has_global_flag = EMF

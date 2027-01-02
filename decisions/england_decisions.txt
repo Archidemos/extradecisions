@@ -19,11 +19,16 @@ decisions = {
 		}
 		
 		allow = {
-			has_landed_title = k_england
-			completely_controls = d_normandy
-			completely_controls = d_anjou
-			completely_controls = d_aquitaine
-			completely_controls = d_poitou
+			has_landed_title = k_england			
+			d_normandy = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_anjou = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_aquitaine = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_poitou = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = d_normandy
+			#completely_controls = d_anjou
+			#completely_controls = d_aquitaine
+			#completely_controls = d_poitou
 			independent = yes
 			wealth = 700
 			prestige = 2000

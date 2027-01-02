@@ -1,0 +1,1263 @@
+namespace = PERS
+
+character_event = {
+	id = PERS.1
+	
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		#NOT = { has_global_flag = persia_legit_added }
+		NOR = {
+			has_landed_title = e_mongol_empire
+			has_landed_title = e_timurids
+			has_landed_title = e_seljuk_turks
+			has_landed_title = e_il-khanate
+			has_landed_title = e_golden_horde
+			has_landed_title = e_chagatai
+		}
+		capital_scope = { 
+			OR = {
+				region = world_persia 
+				region = world_middle_east_mesopotamia
+				region = world_caucasus
+			}
+		}
+		start_date >= 867.1.1
+		NOT = { start_date >= 1056.1.1 }
+		is_save_game = no
+		independent = yes
+		higher_tier_than = BARON
+	}
+	
+	immediate = {
+		#primary_title = {
+		#	set_variable = {
+		#		which = persia_value
+		#		value = 1
+		#	}
+		#}
+		set_variable = {
+			which = persia_value
+			value = 1
+		}
+		if = {
+			limit = { primary_title = { check_variable = { which = persia_value value <= 5 } } }
+			add_character_modifier = {
+				name = persia_modifier_5
+				years = -1
+			}
+		}
+		else_if = {
+			limit = {
+				primary_title = { check_variable = { which = persia_value value >= 10 } }
+				primary_title = { check_variable = { which = persia_value value < 20 } }
+			}
+			add_character_modifier = {
+				name = persia_modifier_10
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_5
+		}
+		else_if = {
+			limit = {
+				primary_title = { check_variable = { which = persia_value value >= 20 } }
+				primary_title = { check_variable = { which = persia_value value < 30 } }
+			}
+			add_character_modifier = {
+				name = persia_modifier_20
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_10
+		}
+		else_if = {
+			limit = { 
+				primary_title = { check_variable = { which = persia_value value >= 30 } }
+				primary_title = { check_variable = { which = persia_value value < 40 } }
+			}
+			add_character_modifier = {
+				name = persia_modifier_30
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_20
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = persia_value value >= 40 } } }
+			add_character_modifier = {
+				name = persia_modifier_40
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_30
+		}
+		any_player = { narrative_event = { id = PERS.2 days = 3 } }
+	}
+	
+	#after = {
+	#	set_global_flag = persia_legit_added
+	#}
+}
+
+narrative_event = { #The Envoy has been recieved by the defenders of the Holy War
+	id = PERS.2
+	title = "The Persian Intermezzo"
+	desc = EVTDESCPERS2
+	is_triggered_only = yes
+	
+	picture = "GFX_evt_battle"
+	border = GFX_event_narrative_frame_war
+	sound = ar_army_marching
+
+    trigger = {
+		NOT = { has_global_flag = persia_conflict_started }
+		start_date >= 867.1.1
+		NOT = { start_date >= 1056.1.1 }
+		is_save_game = no
+    }
+	
+	immediate = {
+		set_global_flag = persia_conflict_started
+	}
+	
+	option = {
+		name = "May the strongest win."
+	}
+}
+
+character_event = {
+	id = PERS.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = persia_conflict_started
+		NOR = {
+			has_landed_title = e_mongol_empire
+			has_landed_title = e_timurids
+			has_landed_title = e_seljuk_turks
+			has_landed_title = e_il-khanate
+			has_landed_title = e_golden_horde
+			has_landed_title = e_chagatai
+		}
+		start_date >= 867.1.1
+		NOT = { start_date >= 1056.1.1 }
+		capital_scope = { 
+			OR = {
+				region = world_persia
+				region = world_middle_east_mesopotamia
+			}
+		}
+		independent = yes
+		higher_tier_than = BARON
+	}
+	
+	immediate = {
+		if = {
+			limit = { check_variable = { which = persia_value value <= 5 } }
+			add_character_modifier = {
+				name = persia_modifier_5
+				years = -1
+			}
+		}
+		else_if = {
+			limit = { 
+				check_variable = { which = persia_value value >= 10 }
+				check_variable = { which = persia_value value < 20 }
+			}
+			add_character_modifier = {
+				name = persia_modifier_10
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_5
+		}
+		else_if = {
+			limit = { 
+				check_variable = { which = persia_value value >= 20 }
+				check_variable = { which = persia_value value < 30 }
+			}
+			add_character_modifier = {
+				name = persia_modifier_20
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_10
+		}
+		else_if = {
+			limit = { 
+				check_variable = { which = persia_value value >= 30 }
+				check_variable = { which = persia_value value < 40 }
+			}
+			add_character_modifier = {
+				name = persia_modifier_30
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_20
+		}
+		else_if = {
+			limit = { check_variable = { which = persia_value value >= 40 } }
+			add_character_modifier = {
+				name = persia_modifier_40
+				years = -1
+			}
+			remove_character_modifier = persia_modifier_30
+		}
+	}
+}
+
+character_event = {
+	id = PERS.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = persia_conflict_started
+		start_date >= 867.1.1
+		NOT = { start_date >= 1056.1.1 }
+		OR = {
+			has_character_modifier = persia_modifier_5
+			has_character_modifier = persia_modifier_10
+			has_character_modifier = persia_modifier_20
+			has_character_modifier = persia_modifier_30
+		}
+		capital_scope = { 
+			NOR = {
+				region = world_persia 
+				region = world_middle_east_mesopotamia
+			}
+		}
+	}
+	
+	immediate = {
+		remove_character_modifier = persia_modifier_5
+		remove_character_modifier = persia_modifier_10
+		remove_character_modifier = persia_modifier_20
+		remove_character_modifier = persia_modifier_30
+		set_variable = { which = persia_value value = 0 }
+	}
+}
+
+narrative_event = { #The Envoy has been recieved by the defenders of the Holy War
+	id = PERS.10
+	title = "The Sassanid Blood"
+	desc = "As we have revived the Ancient Persian Empire, we have also restored the presence of Zoroastrianism. Many cheer for this, while many also curse this reclamation. In order to assert our pressence and claim legitimacy, perhaps we could claim to be descendants of the Sassanid dynasty.."
+	
+	picture = "GFX_evt_greek_persia"
+	border = GFX_event_narrative_frame_war
+	sound = ar_army_marching
+	
+	is_triggered_only = yes
+	
+	option = { #At last
+		name = "I am a descendant of Sasan"
+		ai_chance = { factor = 80 }
+		ROOT = { dynasty = 1029100 }
+		any_bloodline = {
+			limit = {
+				has_bloodline_flag = sassanid_line
+			}
+			add_bloodline_member = ROOT
+		}
+		hidden_tooltip = { any_player = { character_event = { id = PERS.11 days = 1 } } }
+	}
+	
+	option = { #At last
+		name = "We revived Zoroastrianism!"
+		ai_chance = { factor = 20 }
+		prestige = 1000
+		while = {
+			count = 6
+			spawn_unit = {
+				province = capital_scope
+				home = capital_scope
+				owner = ROOT
+				troops = {
+					light_infantry = { 1000 1000 }
+					heavy_infantry = { 400 400 }
+					camel_cavalry = { 300 300 }
+					horse_archers = { 150 150 }
+				}
+			}
+		}
+		hidden_tooltip = { any_player = { character_event = { id = PERS.11 days = 1 } } }
+	}
+}
+
+narrative_event = { #The Envoy has been recieved by the defenders of the Holy War
+	id = PERS.11
+	title = "The Blood of Sasan"
+	desc = "As Zoroastrianism is being revived and the Ancient Persian Empire being restored, word goes that the Emperor of Persia has proclaimed himself a descendant of Sasan himself. Despite this claim being debated about, it matters not since Zoroastrianism is now on the rise and could proof a threat to many near this Neo Sassanid Empire."
+	
+	portrait = ROOT
+	picture = "GFX_evt_greek_persia"
+	border = GFX_event_narrative_frame_war
+	sound = ar_army_marching
+	
+	is_triggered_only = yes
+	
+	option = {
+		trigger = {
+			religion_group = zoroastrian
+		}
+		name = "Asha Vahishta!"
+	}
+	option = {
+		trigger = {
+			NOT = { religion_group = zoroastrian }
+		}
+		name = "Zoroaster huh..."
+	}
+}
+
+narrative_event = { #The Envoy has been recieved by the defenders of the Holy War
+	id = PERS.13
+	title = "The Rise of Median"
+	desc = EVTDESCPERS13
+	
+	portrait = ROOT
+	picture = "GFX_evt_persian_army"
+	border = GFX_event_narrative_frame_war
+	sound = ar_army_marching
+	
+	is_triggered_only = yes
+	
+	option = {
+		trigger = {
+			religion_group = zoroastrian
+		}
+		name = "Asha Vahishta!"
+	}
+	option = {
+		trigger = {
+			NOT = { religion_group = zoroastrian }
+		}
+		name = "the Median Empire huh..."
+	}
+}
+
+narrative_event = { #The Envoy has been recieved by the defenders of the Holy War
+	id = PERS.15
+	title = "Persia United"
+	desc = "With this realm consolidating Persia, it is time to proclaim our presence by forming our empire to bend Persia to our will to have a permanent pressence over here and rule these lands we rightfully conquererd."
+	
+	picture = "GFX_evt_greek_persia"
+	border = GFX_event_narrative_frame_war
+	sound = ar_army_marching
+	
+	is_triggered_only = yes
+	
+	option = {
+		trigger = {
+			religion_group = muslim
+		}
+		name = "We shall form Iran"
+
+		add_trait = great_conquerer
+		
+		piety = 1500
+		create_bloodline = {
+			type = muslim_persia
+		}
+		ROOT = {
+			e_persia = {
+				grant_title = PREV
+				copy_title_laws = PREV
+				set_flag = forced_caliphate_government
+			}
+			set_government_type = caliphate_government
+		}
+		e_persia = {
+			set_name = "Iran"
+			adjective = "Iran"
+		}
+		custom_tooltip = {
+			text = "Random provinces will be converted to your faith"
+			hidden_tooltip = {
+				while = {
+					count = 10
+					random_realm_province = {
+						location = {
+							religion = ROOT
+						}
+					}
+				}
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+	}
+	
+	option = {
+		trigger = {
+			religion_group = zoroastrian
+		}
+		name = "We shall form Eranshahr"
+	
+		piety = 2500
+		create_bloodline = {
+			type = zoroastrian_persia
+		}
+		
+		ROOT = {
+			e_persia = {
+				grant_title = PREV
+				copy_title_laws = PREV
+			}
+		}
+		e_persia = {
+			set_name = "Eranshahr"
+			adjective = "Eranshahri"
+		}
+		custom_tooltip = {
+			text = "Random provinces will be converted to your faith"
+			hidden_tooltip = {
+				while = {
+					count = 10
+					random_realm_province = {
+						location = {
+							religion = ROOT
+						}
+					}
+				}
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+        add_claim = d_aleppo
+        add_claim = d_homs
+        add_claim = d_damascus
+        add_claim = d_jordan
+        add_claim = d_jerusalem
+        add_claim = d_acre
+        add_claim = d_oultrejourdain
+        add_claim = d_ascalon
+        add_claim = d_galilee
+        add_claim = d_antioch
+        add_claim = d_tripoli
+	}
+
+	option = {
+		trigger = {
+			culture_group = altaic
+		}
+		name = "We shall form the Pers Imparatorlugu!"
+		
+		wealth = 2500
+		create_bloodline = {
+			type = turkic_persia
+		}
+		add_character_modifier = {
+			name = turkic_persia_modifier
+			years = 5
+		}
+		
+		ROOT = {
+			e_persia = {
+				grant_title = PREV
+				copy_title_laws = PREV
+			}
+		}
+		e_persia = {
+			set_name = "Pers Imparatorlugu"
+			adjective = "Persli"
+		}
+		custom_tooltip = {
+			text = "As a Turko-Persian Empire, you allow Turkic settlers to join your realm, preventing to cause some major invaders to spawn."
+			hidden_tooltip = {
+				set_global_flag = ar_seljuk_spawned
+			}
+		}
+		custom_tooltip = {
+			text = "Random provinces will get a influx of Turkic settlers which will also convert the culture of the province."
+			hidden_tooltip = {
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+				random_realm_province = {
+					limit = { NOT = { has_province_modifier = turkic_settlers_persia } }
+					add_province_modifier = {
+						name = turkic_settlers_persia
+						years = 5
+					}
+					location = {
+						culture = ROOT
+					}
+				}
+			}
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				horse_archers = { 1000 1000 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				horse_archers = { 1000 1000 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				horse_archers = { 1000 1000 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			troops = {
+				light_infantry = { 1000 1000 }
+				heavy_infantry = { 400 400 }
+				horse_archers = { 1000 1000 }
+				light_cavalry = { 300 300 }
+				camel_cavalry = { 150 150 }
+			}
+			attrition = 0.5
+		}
+		add_claim = d_opsikon
+		add_claim = d_optimatoi
+		add_claim = d_samos
+		add_claim = d_cibyrrhaeot
+		add_claim = d_thracesia
+		add_claim = d_anatolia
+		add_claim = d_boukellarion
+		add_claim = d_paphlagonia
+		add_claim = d_cappadocia
+		add_claim = d_seleukeia
+		add_claim = d_armenia_minor
+		add_claim = d_lykandos
+		add_claim = d_charsianon
+		add_claim = d_armeniacon
+		add_claim = d_sebasteia
+		add_claim = d_coloneia
+		add_claim = d_melitene
+		add_claim = d_dzopk
+		add_claim = d_mesopotamia
+		add_claim = d_trebizond
+		add_claim = d_klarjeti
+		add_claim = d_tao
+	}
+	
+	option = {
+		trigger = {
+			NOR = {
+				culture_group = altaic
+				religion_group = zoroastrian
+				religion_group = muslim
+			}
+		}
+		name = "We shall form the Persian Empire!"
+
+		prestige = 2500
+		wealth = 1500
+		create_bloodline = {
+			type = normal_persia
+		}
+		add_character_modifier = {
+			name = normal_persia_modifier
+			years = 5
+		}
+		custom_tooltip = {
+			text = "The prosperity of random provinces will increase."
+			hidden_tooltip = {
+				while = {
+					count = 10
+					random_realm_province = { change_variable = { which = prosperity_value value = 15 } }
+				}
+			}
+		}
+		ROOT = {
+			e_persia = {
+				grant_title = PREV
+				copy_title_laws = PREV
+			}
+		}
+	}
+}
+
+### PERSIAN COURT EVENTS ###
+
+character_event = {
+	id = PERS.401
+	desc = "As you gather your courtiers and vassals alike, you begin the discussion. What topic will be spoken about this hearing."
+	picture = GFX_evt_council
+	
+	is_triggered_only = yes
+
+	option = { ## MARTIAL
+		name = "Let's discuss the matter of our army"
+		character_event = { id = PERS.402 days = 1 }
+	}
+
+	option = { ## ECONOMY
+		name = "We have to discuss about our economy"
+		set_character_flag = court_spain_stewardship
+		character_event = { id = PERS.404 days = 1 }
+	}
+
+	option = { ## DIPLOMACY
+		name = "How about we talk about our current diplomacy"
+		set_character_flag = court_spain_diplomacy
+		character_event = { id = PERS.406 days = 1 }
+	}
+}
+
+## MARTIAL
+
+character_event = {
+	id = PERS.402
+	desc = "The dicussion starts about the army and there are indeed things to be looked at, but the matter of the army is complex and we have to choose a specific matter."
+	picture = GFX_evt_council
+	
+	border = GFX_event_normal_frame_war
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We need funds for a bigger army"
+		set_character_flag = court_spain_martial_1
+		character_event = { id = PERS.403 days = 1 }
+	}
+
+	option = {
+		name = "Our army needs an inspection"
+		change_variable = { which = persia_value value = 5 }
+		set_character_flag = court_spain_martial_2
+		character_event = { id = PERS.403 days = 1 }
+	}
+}
+
+character_event = {
+	id = PERS.403
+	desc = "The discussion is going rough and our subjects are not as convinced yet. We have convince them somehow.."
+	picture = GFX_evt_council
+	
+	border = GFX_event_normal_frame_war
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "My Subjects, now is not the time for uncertainty.."
+		trigger = { 
+			diplomacy >= 15
+		}
+
+		tooltip_info = diplomacy
+		
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 5 }
+		}
+		hidden_tooltip = {
+			random_list = {
+				80 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				20 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "Warn them about our threatning neigbours"
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				40 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = "Perhaps a promise of gold will convince them.."
+		scaled_wealth = {
+			value = -0.5
+			min = -100
+		}
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					narrative_event = { id = PERS.408 days = 2 } #We convince the court
+				}
+				30 = {
+					narrative_event = { id = PERS.409 days = 2 } #We fail to convince the court
+				}
+			}
+		}
+	}
+}
+
+## ECONOMY
+
+character_event = {
+	id = PERS.404
+	desc = "The dicussion starts about the army and there are indeed things to be looked at, but the matter of the army is complex and we have to choose a specific matter."
+	picture = GFX_evt_council
+	
+	border = GFX_event_normal_frame_economy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "We need more taxation"
+		set_character_flag = court_spain_stewardship_1
+		character_event = { id = PERS.405 days = 1 }
+	}
+	option = {
+		name = "My land needs to prosper"
+		set_character_flag = court_spain_stewardship_2
+		change_variable = { which = persia_value value = 5 }
+		character_event = { id = PERS.405 days = 1 }
+	}
+}
+
+character_event = {
+	id = PERS.405
+	desc = "The discussion is going rough and our subjects are not as convinced yet. We have convince them somehow about our suggestions.."
+	picture = GFX_evt_council
+	
+	border = GFX_event_normal_frame_economy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "My loyal subjects, for the good of the realm..."
+		trigger = { 
+			diplomacy >= 15
+		}
+
+		tooltip_info = diplomacy
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 5 }
+		}
+		hidden_tooltip = {
+			random_list = {
+				80 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				20 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "Insist uppon the need of this suggestion."
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				40 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = "Perhaps a promise of gold will convince them.."
+		scaled_wealth = {
+			value = -0.5
+			min = -100
+		}
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					narrative_event = { id = PERS.408 days = 2 } #We convince the court
+				}
+				30 = {
+					narrative_event = { id = PERS.409 days = 2 } #We fail to convince the court
+				}
+			}
+		}
+	}
+}
+
+## DIPLOMACY
+
+character_event = {
+	id = PERS.406
+	desc = "The dicussion starts about the army and there are indeed things to be looked at, but the matter of the army is complex and we have to choose a specific matter."
+	picture = GFX_evt_council
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "I need more centralization"
+		set_character_flag = court_spain_diplomacy_1
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 5 }
+		}
+		character_event = { id = PERS.407 days = 1 }
+	}
+	option = {
+		name = "We need to apease our neighbours"
+		set_character_flag = court_spain_diplomacy_2
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 10 }
+		}
+		character_event = { id = PERS.407 days = 1 }
+	}
+	option = {
+		trigger = {
+			has_global_flag = persia_conflict_started
+		}
+		name = "We need to increase our legitimacy"
+		set_character_flag = court_spain_diplomacy_2
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 15 }
+		}
+		character_event = { id = PERS.407 days = 1 }
+	}
+}
+
+character_event = {
+	id = PERS.407
+	desc = "The discussion is going rough and our subjects are not as convinced yet. We have convince them somehow.."
+	picture = GFX_evt_council_quarrelling
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "My Subjects, now is not the time for uncertainty.."
+		trigger = { 
+			diplomacy >= 15
+		}
+
+		tooltip_info = diplomacy
+		
+		if = {
+			limit = { has_global_flag = persia_conflict_started }
+			change_variable = { which = persia_value value = 10 }
+		}
+		hidden_tooltip = {
+			random_list = {
+				80 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				20 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "Warn them about our threatning neigbours"
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					character_event = { id = PERS.408 days = 1 } #We convince the court
+				}
+				40 = {
+					character_event = { id = PERS.409 days = 1 } #We fail to convince the court
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = "Perhaps a promise of gold will convince them.."
+		scaled_wealth = {
+			value = -0.5
+			min = -100
+		}
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					narrative_event = { id = PERS.408 days = 2 } #We convince the court
+				}
+				30 = {
+					narrative_event = { id = PERS.409 days = 2 } #We fail to convince the court
+				}
+			}
+		}
+	}
+}
+
+
+character_event = {
+	id = PERS.408
+	desc = "Success, it seems like our subjects are convinced enough and will start away with your proposed plans"
+	picture = GFX_evt_council_agreement
+	
+	border = GFX_event_normal_frame_diplomacy
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "A good ruler is a convincing ruler!"
+		wealth = 500
+		
+		## MARTIAL
+		if = {
+			limit = { ROOT = { has_character_flag = court_spain_martial_1 } }
+			ROOT = {
+				if = {
+					limit = { has_global_flag = persia_conflict_started }
+					change_variable = { which = persia_value value = 10 }
+				}
+				any_realm_province = {
+					add_province_modifier = {
+						name = court_success_martial_1
+						years = 2
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { ROOT = { has_character_flag = court_spain_martial_2 } }
+			ROOT = {
+				if = {
+					limit = { has_global_flag = persia_conflict_started }
+					change_variable = { which = persia_value value = 10 }
+				}
+				add_character_modifier = {
+					name = court_success_martial_2
+					years = 2
+				}
+			}
+		}
+		
+		## ECONOMY
+		else_if = {
+			limit = { ROOT = { has_character_flag = court_spain_stewardship_1 } }
+			ROOT = {
+				if = {
+					limit = { has_global_flag = persia_conflict_started }
+					change_variable = { which = persia_value value = 10 }
+				}
+				any_realm_province = {
+					add_province_modifier = {
+						name = court_success_stewardship_1
+						years = 2
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { ROOT = { has_character_flag = court_spain_stewardship_2 } }
+			custom_tooltip = {
+				text = capital_prospers_custom_tooltip
+				ROOT = {
+					if = {
+						limit = { has_global_flag = persia_conflict_started }
+						change_variable = { which = persia_value value = 10 }
+					}
+				}
+				hidden_tooltip = {
+					capital_scope = {
+						change_variable = { which = prosperity_value value = 14 }
+					}
+				}
+			}
+		}
+		
+		## DIPLOMACY
+		else_if = {
+			prestige = 150
+			limit = { ROOT = { has_character_flag = court_spain_diplomacy_1 } }
+			ROOT = {
+				if = {
+					limit = { has_global_flag = persia_conflict_started }
+					change_variable = { which = persia_value value = 10 }
+				}
+				add_character_modifier = {
+					name = court_success_diplomacy_1
+					years = 2
+				}
+			}
+		}
+		else_if = {
+			prestige = 150
+			limit = { ROOT = { has_character_flag = court_spain_diplomacy_2 } }
+			ROOT = {
+				if = {
+					limit = { has_global_flag = persia_conflict_started }
+					change_variable = { which = persia_value value = 10 }
+				}
+				add_character_modifier = {
+					name = court_success_diplomacy_2
+					years = 2
+				}
+			}
+		}
+		
+		custom_tooltip = {
+			text = "You end the court dicussion"
+			#hidden_tooltip = {
+			#	add_character_modifier = {
+			#		name = court_cooldown
+			#		years = 2
+			#		hidden = yes
+			#	}
+			#}
+		}
+		clr_character_flag = do_not_disturb
+		
+		clr_character_flag = court_spain_martial_1
+		clr_character_flag = court_spain_martial_2
+		clr_character_flag = court_spain_stewardship_1
+		clr_character_flag = court_spain_stewardship_2
+		clr_character_flag = court_spain_diplomacy_1
+		clr_character_flag = court_spain_diplomacy_2
+	}
+}
+
+character_event = {
+	id = PERS.409
+	desc = "Failure, we were not able to convince our subjects. Perhaps we can use this time to properly plan a speech next time.."
+	picture = GFX_evt_leaving_table_angrily
+	
+	border = GFX_event_normal_frame_war
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "At last.."
+		prestige = -100
+		custom_tooltip = {
+			text = "You end the court dicussion"
+			#hidden_tooltip = {
+			#	add_character_modifier = {
+			#		name = court_cooldown
+			#		years = 2
+			#		hidden = yes
+			#	}
+			#}
+		}
+		clr_character_flag = do_not_disturb
+		
+		clr_character_flag = court_spain_martial_1
+		clr_character_flag = court_spain_martial_2
+		clr_character_flag = court_spain_stewardship_1
+		clr_character_flag = court_spain_stewardship_2
+		clr_character_flag = court_spain_diplomacy_1
+		clr_character_flag = court_spain_diplomacy_2
+	}
+}
+
+character_event = {
+    id = PERS.1000
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = persia_conflict_started
+		current_heir = {
+			always = yes
+		}
+	}
+
+	immediate = {
+		current_heir = {
+			# Overwrites the heir's variable with ROOT's value
+			set_variable = { which = persia_value which = ROOT }
+
+			# Alternative: adds ROOT's value onto whatever the heir already has
+			# change_variable = { which = my_custom_var_3 which = ROOT }
+		}
+	}
+
+    #option = {
+    #    name = OK
+    #}
+}
+
+character_event = {
+	id = PERS.1001
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = persia_conflict_started
+		# Ensure a previous holder exists (won't trigger if the title was newly created)
+		FROMFROM = {
+			always = yes
+		}
+	}
+
+	immediate = {
+		# ROOT is the new holder; FROMFROM is the previous holder
+		# Overwrites the new holder's variable with the previous holder's value
+		set_variable = { which = persia_value which = FROMFROM }
+
+		# Alternative: adds the previous holder's value onto whatever the new holder already has
+		# change_variable = { which = persia_value which = FROMFROM }
+	}
+}

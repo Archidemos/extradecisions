@@ -168,9 +168,13 @@ decisions = {
 		
 		allow = {
 			AND = {
-				completely_controls_region = custom_england
-				completely_controls = k_denmark
-				completely_controls = k_norway
+				has_landed_title = k_england
+				k_denmark = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_norway = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+
+				#completely_controls_region = custom_england
+				#completely_controls = k_denmark
+				#completely_controls = k_norway
 			}
 			trigger_if = {
 				limit = { k_danelaw = { is_titular = no } }
@@ -245,10 +249,15 @@ decisions = {
 		}
 		
 		allow = {
-			completely_controls = k_sweden
-			completely_controls = k_finland
-			completely_controls = k_novgorod
-			completely_controls = k_terra
+			k_sweden = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_finland = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_novgorod = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_terra = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+
+			#completely_controls = k_sweden
+			#completely_controls = k_finland
+			#completely_controls = k_novgorod
+			#completely_controls = k_terra
 			OR = {
 				religion = orthodox
 				religion = slavic_pagan

@@ -23,8 +23,11 @@ decisions = {
 		allow = {
 			culture = greek
 			ROOT = { tier = KING }
-			completely_controls = k_thrace
-			completely_controls = k_epirus
+			k_thrace = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_epirus = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_thrace
+			#completely_controls = k_epirus
 			has_landed_title = c_byzantion
 			prestige = 1500
 		}
@@ -117,9 +120,13 @@ decisions = {
 		allow = {
 			independent = yes
 			has_landed_title = k_macedonia
-			completely_controls = k_nikaea
-			completely_controls = k_cilician
-			completely_controls = k_anatolia
+			k_nikaea = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_cilician = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_anatolia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_nikaea
+			#completely_controls = k_cilician
+			#completely_controls = k_anatolia
 			prestige = 1500
 		}
 		effect = {
@@ -205,10 +212,15 @@ decisions = {
 		}
 		allow = {
 			independent = yes
-			completely_controls = k_egypt
-			completely_controls = k_antioch
-			completely_controls = k_jerusalem
-			completely_controls = k_syria
+			k_egypt = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_antioch = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_jerusalem = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_syria = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_egypt
+			#completely_controls = k_antioch
+			#completely_controls = k_jerusalem
+			#completely_controls = k_syria
 			prestige = 1500
 		}
 		effect = {
@@ -274,12 +286,19 @@ decisions = {
 		}
 		allow = {
 			independent = yes
-			completely_controls = k_persia
-			completely_controls = k_mesopotamia
-			completely_controls = k_aljazira
-			completely_controls = k_sistan
-			completely_controls = k_khorasan
-			completely_controls = k_kafarestan
+			k_persia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_mesopotamia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_aljazira = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_sistan = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_khorasan = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_kafarestan = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_persia
+			#completely_controls = k_mesopotamia
+			#completely_controls = k_aljazira
+			#completely_controls = k_sistan
+			#completely_controls = k_khorasan
+			#completely_controls = k_kafarestan
 			prestige = 1500
 		}
 		effect = {
@@ -354,12 +373,19 @@ decisions = {
 			independent = yes
 			culture = greek
 			prestige = 2000
-			completely_controls = k_mesopotamia
-			completely_controls = k_persia
+			k_mesopotamia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_persia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
 			OR = {
-				completely_controls = k_daylam
-				completely_controls = k_sistan
+				k_daylam = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_sistan = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
 			}
+			
+			#completely_controls = k_mesopotamia
+			#completely_controls = k_persia
+			#OR = {
+			#	completely_controls = k_daylam
+			#	completely_controls = k_sistan
+			#}
 		}
 		
 		effect = {
@@ -478,9 +504,13 @@ decisions = {
 			independent = yes
 			culture = greek
 			prestige = 2000
-			completely_controls = k_egypt
-			completely_controls = k_syria
-			completely_controls = k_jerusalem
+			k_egypt = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_syria = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_jerusalem = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = k_egypt
+			#completely_controls = k_syria
+			#completely_controls = k_jerusalem
 		}
 		
 		effect = {
@@ -589,11 +619,17 @@ decisions = {
 		allow = {
 			culture = greek
 			prestige = 500
-			completely_controls = d_anatolia
-			completely_controls = d_cibyrrhaeot
-			completely_controls = d_thracesia
-			completely_controls = d_samos
-			completely_controls = d_opsikon
+			d_anatolia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_cibyrrhaeot = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_thracesia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_samos = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_opsikon = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = d_anatolia
+			#completely_controls = d_cibyrrhaeot
+			#completely_controls = d_thracesia
+			#completely_controls = d_samos
+			#completely_controls = d_opsikon
 		}
 		
 		effect = {
@@ -672,14 +708,14 @@ decisions = {
 				culture = crimean_gothic
 			}
 			prestige = 500
-			completely_controls = c_crimea
-			completely_controls = c_lukomorie
-			completely_controls = c_azov
-			completely_controls = c_tmutarakan
-			completely_controls = c_korchev
-			completely_controls = c_theodosia
-			completely_controls = c_cherson
-			completely_controls = c_theodoro
+			has_landed_title = c_crimea
+			has_landed_title = c_lukomorie
+			has_landed_title = c_azov
+			has_landed_title = c_tmutarakan
+			has_landed_title = c_korchev
+			has_landed_title = c_theodosia
+			has_landed_title = c_cherson
+			has_landed_title = c_theodoro
 		}
 		
 		effect = {
@@ -952,21 +988,38 @@ decisions = {
 				has_landed_title = e_selucids
 			}
 			has_landed_title = c_byzantion
-			completely_controls = k_thrace
-			completely_controls = k_nikaea
-			completely_controls = k_cilician
-			completely_controls = k_anatolia
+			k_thrace = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_nikaea = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_cilician = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_anatolia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
 			
-			completely_controls = k_persia
-			completely_controls = k_mesopotamia
+			k_persia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_mesopotamia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+
 			OR = {
-				completely_controls = k_daylam
-				completely_controls = k_sistan
+				k_daylam = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+				k_sistan = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
 			}
+
+			k_egypt = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_syria = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_jerusalem = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
 			
-			completely_controls = k_egypt
-			completely_controls = k_syria
-			completely_controls = k_jerusalem
+			#completely_controls = k_thrace
+			#completely_controls = k_nikaea
+			#completely_controls = k_cilician
+			#completely_controls = k_anatolia
+			#
+			#completely_controls = k_persia
+			#completely_controls = k_mesopotamia
+			#OR = {
+			#	completely_controls = k_daylam
+			#	completely_controls = k_sistan
+			#}
+			#
+			#completely_controls = k_egypt
+			#completely_controls = k_syria
+			#completely_controls = k_jerusalem
 			prestige = 3500
 		}
 		

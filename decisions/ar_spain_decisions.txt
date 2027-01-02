@@ -144,7 +144,7 @@ decisions = {
 			}
 			NOT = { has_global_flag = reconquista_finished }
 			NOT = { has_global_flag = finished_reclamation_muslim }
-			NOT = { has_global_flag = finishd_reconquistas_christian }
+			NOT = { has_global_flag = finished_reconquistas_christian }
 			NOT = { is_alternate_start = yes }
 		}
 
@@ -617,14 +617,23 @@ decisions = {
 			religion_group = christian
 			prestige = 2500
 			has_landed_title = c_zaragoza
-			completely_controls = d_aragon
-			completely_controls = d_asturias
-			completely_controls = d_castilla
-			completely_controls = d_navarra
-			completely_controls = d_najera
-			completely_controls = d_catalunya_nova
-			completely_controls = d_barcelona
-			completely_controls = d_urgell
+			d_aragon = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_asturias = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_castilla = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_navarra = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_najera = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_catalunya_nova = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_barcelona = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			d_urgell = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			
+			#completely_controls = d_aragon
+			#completely_controls = d_asturias
+			#completely_controls = d_castilla
+			#completely_controls = d_navarra
+			#completely_controls = d_najera
+			#completely_controls = d_catalunya_nova
+			#completely_controls = d_barcelona
+			#completely_controls = d_urgell
 		}
 		
 		effect = {
@@ -711,10 +720,15 @@ decisions = {
 	hold_court_iberia = {
 		only_independent = yes
 		only_playable = yes
+		is_high_prio = yes
 		ai_check_interval = 12
 
 		potential = {
 			start_date >= 718.1.1
+<<<<<<< Updated upstream
+=======
+			higher_tier_than = BARON
+>>>>>>> Stashed changes
 			is_playable = yes
 			is_feudal = yes
 			prisoner = no
@@ -806,14 +820,12 @@ decisions = {
 	finish_reconquistas_christian = {
 		only_independent = yes
 		is_high_prio = yes
-		ai_check_interval = 12
+		ai_check_interval = 1
 
 		potential = {
 			religion_group = christian
 			capital_scope = { region = world_europe_west_iberia }
 			has_global_flag = reconquista_conflict_started
-			NOT = { has_global_flag = finishd_reconquistas_christian }
-			NOT = { has_global_flag = reconquista_finished }
 		}
 		allow = {
 			ROOT = {
@@ -822,13 +834,33 @@ decisions = {
 					tier = EMPEROR
 				}
 			}
+			custom_tooltip = {
+				text = "The Reconquista has been finished"
+				NOT = { has_global_flag = reconquista_finished }
+			}
+			custom_tooltip = {
+				text = "The Reconquista has been finalised"
+				NOT = { has_global_flag = finished_reconquistas_christian }
+			}
 			independent = yes
 			war = no
 			prisoner = no
 			is_tributary = no
 			wealth = 1000
 			prestige = 500
-			completely_controls_region = world_europe_west_iberia
+			#completely_controls_region = world_europe_west_iberia
+			k_castille = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_andalusia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_spanish_galicia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_navarra = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			trigger_if = {
+				limit = { k_aragon = { is_titular = no } }
+				k_aragon = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
+			trigger_if = {
+				limit = { k_valencia = { is_titular = no } }
+				k_valencia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
 		}
 		effect = {
 			prestige = 2500
@@ -844,7 +876,7 @@ decisions = {
 				}
 			}
 			set_global_flag = finished_reclamation_muslim
-			set_global_flag = finishd_reconquistas_christian
+			set_global_flag = finished_reconquistas_christian
 			set_global_flag = reconquista_finished
 			any_player = { narrative_event = { id = ARESP.1000 days = 1 } }
 		}
@@ -871,7 +903,30 @@ decisions = {
 			}
 			wealth = 1000
 			prestige = 500
-			completely_controls_region = world_europe_west_iberia
+			#completely_controls_region = world_europe_west_iberia
+			k_andalusia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_spanish_galicia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			k_navarra = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			trigger_if = {
+				limit = { k_asturias = { is_titular = no } }
+				k_asturias = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
+			trigger_if = {
+				limit = { k_aragon = { is_titular = no } }
+				k_aragon = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
+			trigger_if = {
+				limit = { k_valencia = { is_titular = no } }
+				k_valencia = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
+			trigger_if = {
+				limit = { k_castille = { is_titular = no } }
+				k_castille = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
+			trigger_if = {
+				limit = { k_leon = { is_titular = no } }
+				k_leon = { show_scope_change = no prev_character_controls_this_entire_kingdom = yes }
+			}
 		}
 		effect = {
 			prestige = 2500
@@ -884,7 +939,7 @@ decisions = {
 				}
 			}
 			set_global_flag = finished_reclamation_muslim
-			set_global_flag = finishd_reconquistas_christian
+			set_global_flag = finished_reconquistas_christian
 			set_global_flag = reconquista_finished
 			custom_tooltip = {
 				text = "You will decide the fate of the Hispanian identity and perhaps form a Caliphate"
@@ -1123,7 +1178,7 @@ title_decisions = {
 			has_global_flag = reconquista_conflict_started
 			NOR = {
 				has_global_flag = finished_reclamation_muslim
-				has_global_flag = finishd_reconquistas_christian
+				has_global_flag = finished_reconquistas_christian
 				has_global_flag = reconquista_finished
 			}
 		}
